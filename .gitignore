@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tests and tools
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Airflow local state
+/logs/
+airflow.db
+airflow.cfg
+webserver_config.py
+standalone_admin_password.txt
+airflow-webserver.pid
+
+# Checkpoint and scratch data (may hold personal data)
+/data/
+/tmp/
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated test files (tests/tools/make_test_files.py)
+tests/data/generated/
+
+# NSIPA Registry stub recordings (may hold personal data)
+tools/nsipa_stub/records/
+
+# Common local files, the same block in all three DataBridge repos: never committed
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+logs/
+*.log
+tmp/
+/data/
+scratch/
+*.out
+*.prof
+tests/data/generated/
+tools/nsipa_stub/records/

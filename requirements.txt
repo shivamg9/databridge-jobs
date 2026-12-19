@@ -1,0 +1,2 @@
+# Added to the official Airflow image (Dockerfile). The image already has requests, SQLAlchemy 2, psycopg 3 and boto3.
+openpyxl==3.1.5

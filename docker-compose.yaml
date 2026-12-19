@@ -1,0 +1,340 @@
+# databridge-jobs: local Apache Airflow 3 (CeleryExecutor, Redis, its own metadata PostgreSQL).
+# Adapted from the official template:
+#   https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml
+# Changes from the template: secrets from .env (no defaults), examples off, DataBridge code mounted,
+# Airflow services joined to the shared `databridge` network (created by databridge-be).
+#
+#   cp .env.example .env   (then set the secrets)
+#   docker compose up -d   (start databridge-be first)
+
+name: databridge-jobs
+
+x-airflow-common:
+  &airflow-common
+  build:
+    context: .
+    args:
+      AIRFLOW_BASE_IMAGE: ${AIRFLOW_BASE_IMAGE:-apache/airflow:3.4.1}
+  image: ${AIRFLOW_IMAGE_NAME:-databridge-airflow:local}
+  env_file:
+    - ${ENV_FILE_PATH:-.env}
+  environment:
+    &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD:?set AIRFLOW_DB_PASSWORD in .env}@airflow-postgres/${AIRFLOW_DB_NAME:-airflow}
+    AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD}@airflow-postgres/${AIRFLOW_DB_NAME:-airflow}
+    AIRFLOW__CELERY__BROKER_URL: redis://:@airflow-redis:6379/0
+    AIRFLOW__CORE__FERNET_KEY: ${FERNET_KEY:?set FERNET_KEY in .env}
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: 'http://airflow-apiserver:8080/execution/'
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW__API_AUTH__JWT_SECRET:?set AIRFLOW__API_AUTH__JWT_SECRET in .env}
+    AIRFLOW__API_AUTH__JWT_ISSUER: ${AIRFLOW__API_AUTH__JWT_ISSUER:-airflow}
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
+    # Recovery after a crash (see docs/resilience-report.md). A running task whose heartbeat stops for this long
+    # (worker killed, host lost) is failed and retried by the scheduler; its retry continues from batch_checkpoint.
+    AIRFLOW__SCHEDULER__TASK_INSTANCE_HEARTBEAT_TIMEOUT: ${AIRFLOW_TASK_HEARTBEAT_TIMEOUT_SECONDS:-90}
+    # A task queued this long without starting (its Celery message was lost with Redis) is queued again.
+    AIRFLOW__SCHEDULER__TASK_QUEUED_TIMEOUT: ${AIRFLOW_TASK_QUEUED_TIMEOUT_SECONDS:-180}
+    # Throughput (see docs/performance.md): task slots per worker and in the whole installation.
+    AIRFLOW__CELERY__WORKER_CONCURRENCY: ${AIRFLOW_WORKER_CONCURRENCY:-16}
+    AIRFLOW__CORE__PARALLELISM: ${AIRFLOW_PARALLELISM:-32}
+    _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
+    AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
+    # DataBridge code: dags/ and plugins/ are on sys.path already; the task library and connectors are added here.
+    PYTHONPATH: /opt/airflow/databridge
+  volumes:
+    - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+    - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
+    - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+    - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
+    - ${AIRFLOW_PROJ_DIR:-.}/databridge_tasks:/opt/airflow/databridge/databridge_tasks
+    - ${AIRFLOW_PROJ_DIR:-.}/connectors:/opt/airflow/databridge/connectors
+  user: "${AIRFLOW_UID:-50000}:0"
+  networks: [default, databridge]
+  depends_on:
+    &airflow-common-depends-on
+    airflow-redis:
+      condition: service_healthy
+    airflow-postgres:
+      condition: service_healthy
+
+services:
+  airflow-postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${AIRFLOW_DB_USER:-airflow}
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      POSTGRES_DB: ${AIRFLOW_DB_NAME:-airflow}
+    volumes:
+      - postgres-db-volume:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
+  airflow-redis:
+    image: redis:7.2-bookworm
+    expose:
+      - 6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 30s
+      retries: 50
+      start_period: 30s
+    restart: always
+
+  airflow-apiserver:
+    <<: *airflow-common
+    command: api-server
+    networks:
+      default:
+      databridge:
+        aliases: [databridge-airflow]  # databridge-be calls the REST API here
+    ports:
+      - "${AIRFLOW_HOST_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-dag-processor:
+    <<: *airflow-common
+    command: dag-processor
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type DagProcessorJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-worker:
+    <<: *airflow-common
+    command: celery worker
+    healthcheck:
+      test: ["CMD-SHELL", 'celery --app airflow.providers.celery.executors.celery_executor.app inspect ping -d "celery@$${HOSTNAME}" || celery --app airflow.executors.celery_executor.app inspect ping -d "celery@$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    environment:
+      <<: *airflow-common-env
+      DUMB_INIT_SETSID: "0"
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-apiserver:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-triggerer:
+    <<: *airflow-common
+    command: triggerer
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type TriggererJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        if [[ -z "${AIRFLOW_UID}" ]]; then
+          echo
+          echo -e "\033[1;33mWARNING!!!: AIRFLOW_UID not set!\e[0m"
+          echo "If you are on Linux, you SHOULD follow the instructions below to set "
+          echo "AIRFLOW_UID environment variable, otherwise files will be owned by root."
+          echo "For other operating systems you can get rid of the warning with manually created .env file:"
+          echo "    See: https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html#setting-the-right-airflow-user"
+          echo
+          export AIRFLOW_UID=$$(id -u)
+        fi
+        one_meg=1048576
+        mem_available=$$(($$(getconf _PHYS_PAGES) * $$(getconf PAGE_SIZE) / one_meg))
+        cpus_available=$$(grep -cE 'cpu[0-9]+' /proc/stat)
+        disk_available=$$(df / | tail -1 | awk '{print $$4}')
+        warning_resources="false"
+        if (( mem_available < 4000 )) ; then
+          echo
+          echo -e "\033[1;33mWARNING!!!: Not enough memory available for Docker.\e[0m"
+          echo "At least 4GB of memory required. You have $$(numfmt --to iec $$((mem_available * one_meg)))"
+          echo
+          warning_resources="true"
+        fi
+        if (( cpus_available < 2 )); then
+          echo
+          echo -e "\033[1;33mWARNING!!!: Not enough CPUS available for Docker.\e[0m"
+          echo "At least 2 CPUs recommended. You have $${cpus_available}"
+          echo
+          warning_resources="true"
+        fi
+        if (( disk_available < one_meg * 10 )); then
+          echo
+          echo -e "\033[1;33mWARNING!!!: Not enough Disk space available for Docker.\e[0m"
+          echo "At least 10 GBs recommended. You have $$(numfmt --to iec $$((disk_available * 1024 )))"
+          echo
+          warning_resources="true"
+        fi
+        if [[ $${warning_resources} == "true" ]]; then
+          echo
+          echo -e "\033[1;33mWARNING!!!: You have not enough resources to run Airflow (see above)!\e[0m"
+          echo "Please follow the instructions to increase amount of resources available:"
+          echo "   https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html#before-you-begin"
+          echo
+        fi
+        echo
+        echo "Creating missing opt dirs if missing:"
+        echo
+        mkdir -v -p /opt/airflow/{logs,dags,plugins,config}
+        echo
+        echo "Airflow version:"
+        /entrypoint airflow version
+        echo
+        echo "Running airflow config list to create default config file if missing."
+        echo
+        /entrypoint airflow config list >/dev/null
+        echo
+        echo "Change ownership of files in /opt/airflow to ${AIRFLOW_UID:-50000}:0"
+        echo
+        chown -R "${AIRFLOW_UID:-50000}:0" /opt/airflow/
+        echo
+        echo "Airflow user for databridge-be (starts cct_ingest through the REST API):"
+        if /entrypoint airflow users list -o plain | grep -qw -- "$${AIRFLOW_BACKEND_API_USERNAME}"; then
+          echo "  already there"
+        else
+          /entrypoint airflow users create --username "$${AIRFLOW_BACKEND_API_USERNAME}" --password "$${AIRFLOW_BACKEND_API_PASSWORD}" \
+            --firstname DataBridge --lastname Backend --email databridge-be@localhost --role User >/dev/null && echo "  created"
+        fi
+        echo
+        echo "Airflow pools, one per destination connector type (caps parallel sends to that destination):"
+        /entrypoint airflow pools set nsipa_registry "$${NSIPA_REGISTRY_POOL_SLOTS}" "Parallel sends to the NSIPA Registry" >/dev/null \
+          && echo "  nsipa_registry: $${NSIPA_REGISTRY_POOL_SLOTS} slots"
+        echo
+        echo "Change ownership of files in shared volumes to ${AIRFLOW_UID:-50000}:0"
+        echo
+        chown -v -R "${AIRFLOW_UID:-50000}:0" /opt/airflow/{logs,dags,plugins,config}
+
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:?set _AIRFLOW_WWW_USER_PASSWORD in .env}
+      AIRFLOW_BACKEND_API_USERNAME: ${AIRFLOW_BACKEND_API_USERNAME:-databridge-be}
+      AIRFLOW_BACKEND_API_PASSWORD: ${AIRFLOW_BACKEND_API_PASSWORD:?set AIRFLOW_BACKEND_API_PASSWORD in .env}
+      NSIPA_REGISTRY_POOL_SLOTS: ${NSIPA_REGISTRY_POOL_SLOTS:-4}
+      _PIP_ADDITIONAL_REQUIREMENTS: ''
+    user: "0:0"
+
+  airflow-cli:
+    <<: *airflow-common
+    profiles:
+      - debug
+    environment:
+      <<: *airflow-common-env
+      CONNECTION_CHECK_MAX_COUNT: "0"
+    command:
+      - bash
+      - -c
+      - airflow
+    depends_on:
+      <<: *airflow-common-depends-on
+
+  flower:
+    <<: *airflow-common
+    command: celery flower
+    profiles:
+      - flower
+    ports:
+      - "5555:5555"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:5555/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  # A local stand-in for the NSIPA Registry (tools/nsipa_stub), for tests and demos only:
+  #   docker compose --profile stub up -d nsipa-stub
+  # Reached by the send tasks at http://nsipa-stub:8090 on the databridge network; control API on the host port.
+  nsipa-stub:
+    image: ${AIRFLOW_IMAGE_NAME:-databridge-airflow:local}
+    profiles: [stub]
+    entrypoint: ["python", "/opt/nsipa_stub/stub.py"]
+    user: "${AIRFLOW_UID:-50000}:0"
+    environment:
+      STUB_PORT: 8090
+      STUB_SIGNATURE: ${NSIPA_STUB_SIGNATURE:-}
+      STUB_LATENCY_MS: ${NSIPA_STUB_LATENCY_MS:-0}
+      STUB_LATENCY_JITTER_MS: ${NSIPA_STUB_LATENCY_JITTER_MS:-0}
+      STUB_ERROR_RATE: ${NSIPA_STUB_ERROR_RATE:-0}
+      STUB_ERROR_STATUS: ${NSIPA_STUB_ERROR_STATUS:-503}
+      STUB_TIMEOUT_RATE: ${NSIPA_STUB_TIMEOUT_RATE:-0}
+      STUB_HANG_SECONDS: ${NSIPA_STUB_HANG_SECONDS:-30}
+      STUB_DUPLICATE_MODE: ${NSIPA_STUB_DUPLICATE_MODE:-ack}
+      STUB_RECORD_PATH: /opt/nsipa_stub/records/received.jsonl
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/tools/nsipa_stub:/opt/nsipa_stub
+    ports:
+      - "${NSIPA_STUB_HOST_PORT:-8090}:8090"
+    networks: [databridge]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8090/_stub/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres-db-volume:
+
+networks:
+  databridge:
+    name: databridge
+    external: true

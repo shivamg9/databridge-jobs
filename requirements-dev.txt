@@ -1,0 +1,9 @@
+# Local unit tests and lint (no Airflow needed). DAG import checks run inside the Airflow image (see CI).
+# The Airflow image already has requests, SQLAlchemy 2, psycopg 3 and boto3; outside it they come from here.
+-r requirements.txt
+requests>=2.32,<3
+SQLAlchemy>=2.0,<2.1
+psycopg[binary]>=3.2,<4
+boto3>=1.35,<2
+pytest>=8,<10
+ruff==0.17.8

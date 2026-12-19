@@ -1,0 +1,5944 @@
+{
+  "format": "databridge.mapping/v1",
+  "derived_from": {
+    "name": "NSR canonical schema (prototype)",
+    "version": "0.1-draft",
+    "source": "NSR_Registry_Build_Sheet.xlsx > Create Fields (draft for review, 09-Oct-2026)",
+    "field_count": 145
+  },
+  "template": "CCT_TEMPLATE_V1",
+  "fields": [
+    {
+      "name": "internal_record_id",
+      "label": "Internal record ID",
+      "object": "System",
+      "group": "Record",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string (system generated)",
+      "fill": "system",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "system: set by middleware/registry",
+      "max_length": 200
+    },
+    {
+      "name": "record_status",
+      "label": "Record status",
+      "object": "System",
+      "group": "Record",
+      "phase": "1 - Core",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "system",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'TBD'",
+      "transform_note": "system: set by middleware/registry"
+    },
+    {
+      "name": "country_code",
+      "label": "Country code",
+      "object": "System",
+      "group": "Record",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "system",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "system: set by middleware/registry",
+      "max_length": 200
+    },
+    {
+      "name": "data_source",
+      "label": "Data source",
+      "object": "System",
+      "group": "Record",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "system",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "system: set by middleware/registry",
+      "max_length": 200
+    },
+    {
+      "name": "synthetic",
+      "label": "Synthetic / test record",
+      "object": "System",
+      "group": "Record",
+      "phase": "1 - Core",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "system",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "system: set by middleware/registry"
+    },
+    {
+      "name": "nsr_household_serial",
+      "label": "NSR household serial no.",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "nsr_household_serial",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": true,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "household_name",
+      "label": "Household name (head's full name)",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "derived",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "derived: computed from other fields",
+      "max_length": 200
+    },
+    {
+      "name": "member_count",
+      "label": "Number of household members",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "integer",
+      "source_type": "integer (derived)",
+      "fill": "derived",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": [
+        1,
+        50
+      ],
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "range 1..50",
+      "transform_note": "derived: computed from other fields"
+    },
+    {
+      "name": "household_address",
+      "label": "Household address",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "household_address",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "consent_to_share_data",
+      "label": "Consent to share data (including NIN)",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "consent_to_share_data",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "survey_sponsor",
+      "label": "Survey sponsor",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "survey_sponsor",
+      "required": "no",
+      "code_list": "sponsor",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'sponsor'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "survey_sponsor_other",
+      "label": "Other sponsor (specify)",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "survey_sponsor_other",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "enumerator_id",
+      "label": "Enumerator",
+      "object": "Household",
+      "group": "Identity",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "enumerator_id",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "zone_id",
+      "label": "Zone ID",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "derived",
+      "source_column": null,
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "derived: computed from other fields",
+      "max_length": 200
+    },
+    {
+      "name": "zone_name",
+      "label": "Zone name",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "derived",
+      "source_column": null,
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "derived: computed from other fields",
+      "max_length": 200
+    },
+    {
+      "name": "state_id",
+      "label": "State ID",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "state_id",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "state_name",
+      "label": "State name",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "state_name",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "lga_id",
+      "label": "LGA ID",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "lga_id",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "lga_name",
+      "label": "LGA name",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "lga_name",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "ward",
+      "label": "Ward",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "ward",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "community",
+      "label": "Community",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "community",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "rural_urban",
+      "label": "Rural / urban",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "2 - Profiling",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "rural_urban",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "latitude",
+      "label": "Latitude",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "decimal",
+      "source_type": "decimal (double)",
+      "fill": "source",
+      "source_column": "latitude",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": [
+        -90,
+        90
+      ],
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "range -90..90; Warn if outside Nigeria bounds 4.0..14.0",
+      "transform_note": "to decimal",
+      "warn_range": [
+        4,
+        14
+      ]
+    },
+    {
+      "name": "longitude",
+      "label": "Longitude",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "decimal",
+      "source_type": "decimal (double)",
+      "fill": "source",
+      "source_column": "longitude",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": [
+        -180,
+        180
+      ],
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "range -180..180; Warn if outside Nigeria bounds 2.6..14.7",
+      "transform_note": "to decimal",
+      "warn_range": [
+        2.6,
+        14.7
+      ]
+    },
+    {
+      "name": "accuracy_m",
+      "label": "GPS accuracy (metres)",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "2 - Profiling",
+      "type": "decimal",
+      "source_type": "decimal",
+      "fill": "source",
+      "source_column": "accuracy_m",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": [
+        0,
+        10000
+      ],
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "range 0..10000",
+      "transform_note": "to decimal"
+    },
+    {
+      "name": "coordinate_source",
+      "label": "Coordinate source",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "2 - Profiling",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "coordinate_source",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "coordinate_verified",
+      "label": "Coordinate verified",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "coordinate_verified",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "administrative_level",
+      "label": "Lowest administrative level",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "2 - Profiling",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "administrative_level",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "code_system",
+      "label": "Geography code system",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "2 - Profiling",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "code_system",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "geo_lowest_level_value_id",
+      "label": "Lowest-level geography ID",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "derived",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "derived: computed from other fields",
+      "max_length": 200
+    },
+    {
+      "name": "geo_code_hierarchy_json",
+      "label": "Geography hierarchy (JSON)",
+      "object": "Household",
+      "group": "Geography",
+      "phase": "2 - Profiling",
+      "type": "json",
+      "source_type": "json",
+      "fill": "derived",
+      "source_column": null,
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "valid JSON",
+      "transform_note": "derived: computed from other fields"
+    },
+    {
+      "name": "main_livelihood",
+      "label": "Main source of household income",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "main_livelihood",
+      "required": "no",
+      "code_list": "livelihoods",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'livelihoods'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "main_livelihood_other",
+      "label": "Other livelihood (specify)",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "main_livelihood_other",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "monthly_income",
+      "label": "Monthly income (amount)",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "3 - Optional / decide",
+      "type": "decimal",
+      "source_type": "decimal",
+      "fill": "source",
+      "source_column": "monthly_income",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "decimal",
+      "transform_note": "to decimal"
+    },
+    {
+      "name": "shock_affected",
+      "label": "Affected by a shock in last 3 years",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "shock_affected",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "shock_types",
+      "label": "Shocks that affected household",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "enum_multi",
+      "source_type": "enumeration (multi)",
+      "fill": "source",
+      "source_column": "shock_types",
+      "required": "no",
+      "code_list": "shocks",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'shocks' (multi-select)",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "shock_other",
+      "label": "Other shock (specify)",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "shock_other",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "shock_year",
+      "label": "Year of shock",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "shock_year",
+      "required": "no",
+      "code_list": "shock_years",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'shock_years'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "coping_mechanisms",
+      "label": "Coping mechanisms used",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "enum_multi",
+      "source_type": "enumeration (multi)",
+      "fill": "source",
+      "source_column": "coping_mechanisms",
+      "required": "no",
+      "code_list": "mechanisms",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'mechanisms' (multi-select)",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "coping_other",
+      "label": "Other coping mechanism (specify)",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "coping_other",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "coping_year",
+      "label": "Year coping mechanism used",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "coping_year",
+      "required": "no",
+      "code_list": "shock_years",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'shock_years'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "health_insurance_covered",
+      "label": "Any member covered by health insurance",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "health_insurance_covered",
+      "required": "no",
+      "code_list": "insurance",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'insurance'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "health_insurance_type",
+      "label": "Type of health insurance",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "health_insurance_type",
+      "required": "no",
+      "code_list": "insurance_type",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'insurance_type'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "health_insurance_other",
+      "label": "Other insurance type (specify)",
+      "object": "Household",
+      "group": "Livelihood and shocks",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "health_insurance_other",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "asset_radio",
+      "label": "Number of Radio owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_radio",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_touchlight",
+      "label": "Number of Torch light owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_touchlight",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_kerosenestove",
+      "label": "Number of Kerosene stove owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_kerosenestove",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_television",
+      "label": "Number of Television owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_television",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_mobilephone",
+      "label": "Number of Mobile Phone owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_mobilephone",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_landphone",
+      "label": "Number of Fixed Telephone Line owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_landphone",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_housecurrent",
+      "label": "Number of House (Current place of residence) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_housecurrent",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_houseelsewhere",
+      "label": "Number of House (Elsewhere) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_houseelsewhere",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_landforhousing",
+      "label": "Number of Land (for housing) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_landforhousing",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_farmland",
+      "label": "Number of Farm land owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_farmland",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_bird",
+      "label": "Number of Livestock (fowl/Duck/Guinea fowl) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_bird",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_goat",
+      "label": "Number of Livestock (Goat/Sheep/Pig) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_goat",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_cattle",
+      "label": "Number of Livestock (Cattle/Camel/donkey) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_cattle",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_bicycle",
+      "label": "Number of Bicycle owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_bicycle",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_motocycle",
+      "label": "Number of Motorcycle owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_motocycle",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_car",
+      "label": "Number of Car (Personal) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_car",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_canoe",
+      "label": "Number of Canoe owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_canoe",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_boat",
+      "label": "Number of Boat owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_boat",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_video_dvd",
+      "label": "Number of Video DVD player owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_video_dvd",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_generator",
+      "label": "Number of Generator owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_generator",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_iron_electric",
+      "label": "Number of Iron (electric) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_iron_electric",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_iron_charcoal",
+      "label": "Number of Iron (charcoal) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_iron_charcoal",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_fan",
+      "label": "Number of Fan owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_fan",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_air_conditioner",
+      "label": "Number of Air conditioner owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_air_conditioner",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_refrigerator",
+      "label": "Number of Refrigerator owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_refrigerator",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_freezer",
+      "label": "Number of Freezer owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_freezer",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_furniture_sofa",
+      "label": "Number of Furniture (3 or 4 piece sofa set) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_furniture_sofa",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_furniture_table",
+      "label": "Number of Furniture (Table) owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_furniture_table",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_hifi",
+      "label": "Number of Hi-fi owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_hifi",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_mattress",
+      "label": "Number of Mattress owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_mattress",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_bed",
+      "label": "Number of Bed owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_bed",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_computer",
+      "label": "Number of Computer owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_computer",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "asset_wash_machine",
+      "label": "Number of Washing machine owned",
+      "object": "Household",
+      "group": "Assets",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "asset_wash_machine",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "integer >= 0; 0 = does not own",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "crops_grown",
+      "label": "Crops grown by household",
+      "object": "Household",
+      "group": "Crops",
+      "phase": "2 - Profiling",
+      "type": "enum_multi",
+      "source_type": "enumeration (multi)",
+      "fill": "source",
+      "source_column": "crops_grown",
+      "required": "no",
+      "code_list": "crop",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'crop' (multi-select)",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "crops_other_specify",
+      "label": "Other crop (specify)",
+      "object": "Household",
+      "group": "Crops",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "crops_other_specify",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "roof_material",
+      "label": "Main roof material",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "roof_material",
+      "required": "no",
+      "code_list": "roof",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'roof'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "floor_material",
+      "label": "Main floor material",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "floor_material",
+      "required": "no",
+      "code_list": "floor",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'floor'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "lighting_source",
+      "label": "Main lighting source",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "lighting_source",
+      "required": "no",
+      "code_list": "light",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'light'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "cooking_fuel",
+      "label": "Main cooking fuel",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "cooking_fuel",
+      "required": "no",
+      "code_list": "cook",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'cook'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "drinking_water_source",
+      "label": "Main drinking water source",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "drinking_water_source",
+      "required": "no",
+      "code_list": "drink",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'drink'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "toilet_type",
+      "label": "Main toilet type",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "toilet_type",
+      "required": "no",
+      "code_list": "toilet",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'toilet'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "toilet_device_type",
+      "label": "Flush / pour-flush toilet type",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "toilet_device_type",
+      "required": "no",
+      "code_list": "devicetype",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'devicetype'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "rooms_occupied",
+      "label": "Number of rooms occupied",
+      "object": "Household",
+      "group": "Dwelling",
+      "phase": "2 - Profiling",
+      "type": "integer",
+      "source_type": "integer",
+      "fill": "source",
+      "source_column": "rooms_occupied",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": [
+        0,
+        50
+      ],
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "range 0..50",
+      "transform_note": "to integer"
+    },
+    {
+      "name": "given_name",
+      "label": "Given (first) name",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "given_name",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200,
+      "transform": "titlecase"
+    },
+    {
+      "name": "family_name",
+      "label": "Family name (surname)",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "family_name",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200,
+      "transform": "titlecase"
+    },
+    {
+      "name": "additional_name",
+      "label": "Other names",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "additional_name",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "birth_date",
+      "label": "Date of birth",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "date",
+      "source_type": "date",
+      "fill": "source",
+      "source_column": "birth_date",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "ISO-8601 date; not in future; age <= 120",
+      "transform_note": "date normalize -> YYYY-MM-DD",
+      "not_future": true,
+      "max_age_years": 120
+    },
+    {
+      "name": "birth_date_estimated",
+      "label": "Date of birth is estimated",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "birth_date_estimated",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "gender",
+      "label": "Gender (sex)",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "gender",
+      "required": "yes",
+      "code_list": "sex",
+      "regex": null,
+      "range": null,
+      "match_key": true,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'sex'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "phone_number",
+      "label": "Phone number",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "phone_number",
+      "required": "no",
+      "code_list": null,
+      "regex": "^(\\+234|0)[789][01]\\d{8}$",
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "regex ^(\\+234|0)[789][01]\\d{8}$  (Nigerian mobile, +234 or 0 prefix)",
+      "transform_note": "trim + collapse whitespace",
+      "transform": "phone_e164"
+    },
+    {
+      "name": "marital_status",
+      "label": "Marital status",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "marital_status",
+      "required": "no",
+      "code_list": "marital",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'marital'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "birth_certificate",
+      "label": "Birth certificate",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "birth_certificate",
+      "required": "no",
+      "code_list": "birthcertificate",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'birthcertificate'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "email",
+      "required": "no",
+      "code_list": null,
+      "regex": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "regex ^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$  (Basic e-mail format)",
+      "transform_note": "trim + collapse whitespace"
+    },
+    {
+      "name": "nsr_number",
+      "label": "NSR Number",
+      "object": "Individual",
+      "group": "Identity",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "nsr_number",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "relationship_to_head",
+      "label": "Relationship to head of household",
+      "object": "Individual",
+      "group": "Household membership",
+      "phase": "1 - Core",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "relationship_to_head",
+      "required": "yes",
+      "code_list": "relationship",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'relationship'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "is_household_head",
+      "label": "Is head of household",
+      "object": "Individual",
+      "group": "Household membership",
+      "phase": "1 - Core",
+      "type": "boolean",
+      "source_type": "boolean (derived)",
+      "fill": "derived",
+      "source_column": null,
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "derived: computed from other fields"
+    },
+    {
+      "name": "has_valid_nin",
+      "label": "Has a valid NIN",
+      "object": "Individual",
+      "group": "National ID (NIN)",
+      "phase": "1 - Core",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "has_valid_nin",
+      "required": "yes",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "nin_type",
+      "label": "ID type held",
+      "object": "Individual",
+      "group": "National ID (NIN)",
+      "phase": "1 - Core",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "nin_type",
+      "required": "conditional",
+      "code_list": "validnintype",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'validnintype'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "nin",
+      "label": "NIN",
+      "object": "Individual",
+      "group": "National ID (NIN)",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "nin",
+      "required": "conditional",
+      "code_list": null,
+      "regex": "^\\d{11}$",
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "regex ^\\d{11}$  (11 digits (confirm with NIMC rule))",
+      "transform_note": "trim + collapse whitespace"
+    },
+    {
+      "name": "nin_tracking_number",
+      "label": "NIN tracking number",
+      "object": "Individual",
+      "group": "National ID (NIN)",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "nin_tracking_number",
+      "required": "conditional",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "nin_surname",
+      "label": "Surname on NIMC slip",
+      "object": "Individual",
+      "group": "National ID (NIN)",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "nin_surname",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "nin_firstname",
+      "label": "First name on NIMC slip",
+      "object": "Individual",
+      "group": "National ID (NIN)",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "nin_firstname",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "nin_othername",
+      "label": "Other names on NIMC slip",
+      "object": "Individual",
+      "group": "National ID (NIN)",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "nin_othername",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "account_number",
+      "label": "Account number (10 digits)",
+      "object": "Individual",
+      "group": "Bank account",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "account_number",
+      "required": "conditional",
+      "code_list": null,
+      "regex": "^\\d{10}$",
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "regex ^\\d{10}$  (10 digits (NUBAN))",
+      "transform_note": "trim + collapse whitespace"
+    },
+    {
+      "name": "bank_name",
+      "label": "Bank name",
+      "object": "Individual",
+      "group": "Bank account",
+      "phase": "1 - Core",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "bank_name",
+      "required": "conditional",
+      "code_list": "bankname",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'bankname'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "bank_name_other",
+      "label": "Other bank / MFB (specify)",
+      "object": "Individual",
+      "group": "Bank account",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "bank_name_other",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "account_name",
+      "label": "Account name",
+      "object": "Individual",
+      "group": "Bank account",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "account_name",
+      "required": "conditional",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "bvn",
+      "label": "BVN",
+      "object": "Individual",
+      "group": "Bank account",
+      "phase": "1 - Core",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "bvn",
+      "required": "conditional",
+      "code_list": null,
+      "regex": "^\\d{11}$",
+      "range": null,
+      "match_key": true,
+      "pii": true,
+      "sensitive_personal": false,
+      "validation_note": "regex ^\\d{11}$  (11 digits)",
+      "transform_note": "trim + collapse whitespace"
+    },
+    {
+      "name": "employment_status",
+      "label": "Type of work (last 12 months)",
+      "object": "Individual",
+      "group": "Work",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "employment_status",
+      "required": "no",
+      "code_list": "employment",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'employment'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "work_sector",
+      "label": "Sector of work",
+      "object": "Individual",
+      "group": "Work",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "work_sector",
+      "required": "no",
+      "code_list": "labor_category",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'labor_category'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "work_subsector",
+      "label": "Type of work within sector",
+      "object": "Individual",
+      "group": "Work",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "work_subsector",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'labor_* (depends on work_sector)'",
+      "transform_note": "code-list lookup",
+      "code_lists_any": [
+        "labor_agriculture",
+        "labor_mining",
+        "labor_manufacturing",
+        "labor_electricity",
+        "labor_water",
+        "labor_construction",
+        "labor_wholesale",
+        "labor_transportation",
+        "labor_accommodation",
+        "labor_information",
+        "labor_financial",
+        "labor_real",
+        "labor_professional",
+        "labor_administrative",
+        "labor_public",
+        "labor_education",
+        "labor_human",
+        "labor_arts",
+        "labor_other"
+      ]
+    },
+    {
+      "name": "work_other_specify",
+      "label": "Other work (specify)",
+      "object": "Individual",
+      "group": "Work",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "work_other_specify",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "educational_qualification",
+      "label": "Highest education",
+      "object": "Individual",
+      "group": "Education",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "educational_qualification",
+      "required": "no",
+      "code_list": "education",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'education'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "currently_enrolled",
+      "label": "Currently enrolled in school",
+      "object": "Individual",
+      "group": "Education",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "currently_enrolled",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "current_grade",
+      "label": "Current grade",
+      "object": "Individual",
+      "group": "Education",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "current_grade",
+      "required": "no",
+      "code_list": "grade",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'grade'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "last_grade_completed",
+      "label": "Last grade completed (out of school)",
+      "object": "Individual",
+      "group": "Education",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "last_grade_completed",
+      "required": "no",
+      "code_list": "outofschoolgrade",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'outofschoolgrade'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "month_left_school",
+      "label": "Month stopped school",
+      "object": "Individual",
+      "group": "Education",
+      "phase": "3 - Optional / decide",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "month_left_school",
+      "required": "no",
+      "code_list": "month",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'month'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "year_left_school",
+      "label": "Year stopped school",
+      "object": "Individual",
+      "group": "Education",
+      "phase": "3 - Optional / decide",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "year_left_school",
+      "required": "no",
+      "code_list": "years",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'years'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "school_travel_time",
+      "label": "Travel time to school",
+      "object": "Individual",
+      "group": "Education",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "school_travel_time",
+      "required": "no",
+      "code_list": "distance",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'distance'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "pregnant",
+      "label": "Pregnant",
+      "object": "Individual",
+      "group": "Health and nutrition",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "pregnant",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "lactating",
+      "label": "Lactating",
+      "object": "Individual",
+      "group": "Health and nutrition",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "lactating",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "uses_health_facility",
+      "label": "Benefits from a health facility",
+      "object": "Individual",
+      "group": "Health and nutrition",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "uses_health_facility",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "health_centre_travel_time",
+      "label": "Travel time to health centre",
+      "object": "Individual",
+      "group": "Health and nutrition",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "health_centre_travel_time",
+      "required": "no",
+      "code_list": "distance",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "value in code list 'distance'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "muac",
+      "label": "MUAC (mid-upper arm circumference)",
+      "object": "Individual",
+      "group": "Health and nutrition",
+      "phase": "2 - Profiling",
+      "type": "decimal",
+      "source_type": "decimal",
+      "fill": "source",
+      "source_column": "muac",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": [
+        5,
+        50
+      ],
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "range 5..50; Centimetres",
+      "transform_note": "to decimal"
+    },
+    {
+      "name": "nutrition_programmes",
+      "label": "Enrolled in food / nutrition programmes",
+      "object": "Individual",
+      "group": "Health and nutrition",
+      "phase": "2 - Profiling",
+      "type": "enum_multi",
+      "source_type": "enumeration (multi)",
+      "fill": "source",
+      "source_column": "nutrition_programmes",
+      "required": "no",
+      "code_list": "food_nutrition_support",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'food_nutrition_support' (multi-select)",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "has_severe_disability",
+      "label": "Has a severe disability",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "has_severe_disability",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "difficulty_seeing",
+      "label": "Difficulty seeing",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "difficulty_seeing",
+      "required": "no",
+      "code_list": "healthproblem",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'healthproblem'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "difficulty_hearing",
+      "label": "Difficulty hearing",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "difficulty_hearing",
+      "required": "no",
+      "code_list": "healthproblem",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'healthproblem'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "difficulty_walking",
+      "label": "Difficulty walking or climbing steps",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "difficulty_walking",
+      "required": "no",
+      "code_list": "healthproblem",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'healthproblem'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "difficulty_remembering",
+      "label": "Difficulty remembering or concentrating",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "difficulty_remembering",
+      "required": "no",
+      "code_list": "healthproblem",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'healthproblem'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "difficulty_self_care",
+      "label": "Difficulty with self-care",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "difficulty_self_care",
+      "required": "no",
+      "code_list": "healthproblem",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'healthproblem'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "difficulty_communicating",
+      "label": "Difficulty communicating",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "enum",
+      "source_type": "enumeration",
+      "fill": "source",
+      "source_column": "difficulty_communicating",
+      "required": "no",
+      "code_list": "healthproblem",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'healthproblem'",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "chronically_ill",
+      "label": "Chronically ill",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "chronically_ill",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "chronic_illness_types",
+      "label": "Type(s) of chronic illness",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "2 - Profiling",
+      "type": "enum_multi",
+      "source_type": "enumeration (multi)",
+      "fill": "source",
+      "source_column": "chronic_illness_types",
+      "required": "no",
+      "code_list": "chronicallyill",
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "value in code list 'chronicallyill' (multi-select)",
+      "transform_note": "code-list lookup"
+    },
+    {
+      "name": "chronic_illness_other",
+      "label": "Other chronic illness (specify)",
+      "object": "Individual",
+      "group": "Disability and illness",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "chronic_illness_other",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    },
+    {
+      "name": "member_cooperative",
+      "label": "Member of a cooperative",
+      "object": "Individual",
+      "group": "Social networks",
+      "phase": "3 - Optional / decide",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "member_cooperative",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "member_religious_group",
+      "label": "Member of a religious group",
+      "object": "Individual",
+      "group": "Social networks",
+      "phase": "3 - Optional / decide",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "member_religious_group",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": true,
+      "sensitive_personal": true,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "member_business_group",
+      "label": "Member of a business group",
+      "object": "Individual",
+      "group": "Social networks",
+      "phase": "3 - Optional / decide",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "member_business_group",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "member_age_group",
+      "label": "Member of an age group",
+      "object": "Individual",
+      "group": "Social networks",
+      "phase": "3 - Optional / decide",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "member_age_group",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "member_other_group",
+      "label": "Member of any other social group",
+      "object": "Individual",
+      "group": "Social networks",
+      "phase": "3 - Optional / decide",
+      "type": "boolean",
+      "source_type": "boolean",
+      "fill": "source",
+      "source_column": "member_other_group",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "boolean; accepts 1/0, yes/no, true/false",
+      "transform_note": "to boolean"
+    },
+    {
+      "name": "other_group_specify",
+      "label": "Other social group (specify)",
+      "object": "Individual",
+      "group": "Social networks",
+      "phase": "3 - Optional / decide",
+      "type": "string",
+      "source_type": "string",
+      "fill": "source",
+      "source_column": "other_group_specify",
+      "required": "no",
+      "code_list": null,
+      "regex": null,
+      "range": null,
+      "match_key": false,
+      "pii": false,
+      "sensitive_personal": false,
+      "validation_note": "trimmed string, max 200 chars",
+      "transform_note": "trim + collapse whitespace",
+      "max_length": 200
+    }
+  ],
+  "code_lists": {
+    "sex": [
+      {
+        "code": "1",
+        "label": "Male"
+      },
+      {
+        "code": "0",
+        "label": "Female"
+      }
+    ],
+    "yesno": [
+      {
+        "code": "0",
+        "label": "No"
+      },
+      {
+        "code": "1",
+        "label": "Yes"
+      }
+    ],
+    "relationship": [
+      {
+        "code": "1",
+        "label": "Head"
+      },
+      {
+        "code": "2",
+        "label": "Spouse (wife_husband)"
+      },
+      {
+        "code": "3",
+        "label": "Child (son_daughter)"
+      },
+      {
+        "code": "4",
+        "label": "Grandchild"
+      },
+      {
+        "code": "5",
+        "label": "Parent_Parent-in-law"
+      },
+      {
+        "code": "6",
+        "label": "Son_Daughter-in-law"
+      },
+      {
+        "code": "10",
+        "label": "Niece_Nephew"
+      },
+      {
+        "code": "7",
+        "label": "Adopted_Foster_Step Child"
+      },
+      {
+        "code": "8",
+        "label": "House Help"
+      },
+      {
+        "code": "9",
+        "label": "Non-relative"
+      },
+      {
+        "code": "11",
+        "label": "Other"
+      }
+    ],
+    "month": [
+      {
+        "code": "1",
+        "label": "January"
+      },
+      {
+        "code": "2",
+        "label": "February"
+      },
+      {
+        "code": "3",
+        "label": "March"
+      },
+      {
+        "code": "4",
+        "label": "April"
+      },
+      {
+        "code": "5",
+        "label": "May"
+      },
+      {
+        "code": "6",
+        "label": "June"
+      },
+      {
+        "code": "7",
+        "label": "July"
+      },
+      {
+        "code": "8",
+        "label": "August"
+      },
+      {
+        "code": "9",
+        "label": "September"
+      },
+      {
+        "code": "10",
+        "label": "October"
+      },
+      {
+        "code": "11",
+        "label": "November"
+      },
+      {
+        "code": "12",
+        "label": "December"
+      },
+      {
+        "code": "99",
+        "label": "Don't know"
+      }
+    ],
+    "marital": [
+      {
+        "code": "1",
+        "label": "Married"
+      },
+      {
+        "code": "2",
+        "label": "Separated"
+      },
+      {
+        "code": "3",
+        "label": "Divorced"
+      },
+      {
+        "code": "4",
+        "label": "Widowed"
+      },
+      {
+        "code": "5",
+        "label": "Never married"
+      }
+    ],
+    "birthcertificate": [
+      {
+        "code": "1",
+        "label": "Yes, seen"
+      },
+      {
+        "code": "2",
+        "label": "Yes, not seen"
+      },
+      {
+        "code": "3",
+        "label": "No"
+      }
+    ],
+    "validnintype": [
+      {
+        "code": "1",
+        "label": "NIN"
+      },
+      {
+        "code": "2",
+        "label": "Tracking Number"
+      }
+    ],
+    "bankname": [
+      {
+        "code": "1",
+        "label": "Access"
+      },
+      {
+        "code": "2",
+        "label": "Fidelity"
+      },
+      {
+        "code": "3",
+        "label": "FCMB"
+      },
+      {
+        "code": "4",
+        "label": "First"
+      },
+      {
+        "code": "5",
+        "label": "GT"
+      },
+      {
+        "code": "6",
+        "label": "Union"
+      },
+      {
+        "code": "7",
+        "label": "UBA"
+      },
+      {
+        "code": "8",
+        "label": "Zenith"
+      },
+      {
+        "code": "9",
+        "label": "Citibank"
+      },
+      {
+        "code": "10",
+        "label": "Eco"
+      },
+      {
+        "code": "11",
+        "label": "Heritage"
+      },
+      {
+        "code": "12",
+        "label": "Keystone"
+      },
+      {
+        "code": "13",
+        "label": "Polaris"
+      },
+      {
+        "code": "14",
+        "label": "Stanbic _IBTC"
+      },
+      {
+        "code": "15",
+        "label": "Standard Chartered"
+      },
+      {
+        "code": "16",
+        "label": "Sterling Bank"
+      },
+      {
+        "code": "17",
+        "label": "Titan trust"
+      },
+      {
+        "code": "18",
+        "label": "Unity"
+      },
+      {
+        "code": "19",
+        "label": "Wema"
+      },
+      {
+        "code": "20",
+        "label": "Globus"
+      },
+      {
+        "code": "21",
+        "label": "Providus"
+      },
+      {
+        "code": "22",
+        "label": "Ja'iz"
+      },
+      {
+        "code": "23",
+        "label": "Taj"
+      },
+      {
+        "code": "24",
+        "label": "Mutual trust _MFB"
+      },
+      {
+        "code": "25",
+        "label": "Finca_MFB"
+      },
+      {
+        "code": "26",
+        "label": "Accion_MFB"
+      },
+      {
+        "code": "27",
+        "label": "Peace_MFB"
+      },
+      {
+        "code": "28",
+        "label": "Infinity_MFB"
+      },
+      {
+        "code": "29",
+        "label": "Kuda"
+      },
+      {
+        "code": "30",
+        "label": "Rubies"
+      },
+      {
+        "code": "31",
+        "label": "VFD _MFB"
+      },
+      {
+        "code": "32",
+        "label": "Mint finex_MFB"
+      },
+      {
+        "code": "33",
+        "label": "Mkobo_MFB"
+      },
+      {
+        "code": "34",
+        "label": "Opay"
+      },
+      {
+        "code": "35",
+        "label": "Moniepoint"
+      },
+      {
+        "code": "36",
+        "label": "Palmpay"
+      },
+      {
+        "code": "37",
+        "label": "Other"
+      }
+    ],
+    "employment": [
+      {
+        "code": "1",
+        "label": "Employee (Government)"
+      },
+      {
+        "code": "2",
+        "label": "Employee_(Private  sector_NGO)"
+      },
+      {
+        "code": "3",
+        "label": "Employer"
+      },
+      {
+        "code": "4",
+        "label": "Self-employed (in Agric)"
+      },
+      {
+        "code": "5",
+        "label": "Self-employed (NonAgric)"
+      },
+      {
+        "code": "6",
+        "label": "Unemployed"
+      },
+      {
+        "code": "7",
+        "label": "Pensioner"
+      },
+      {
+        "code": "8",
+        "label": "Pupil_student"
+      },
+      {
+        "code": "9",
+        "label": "Housewife_family help"
+      },
+      {
+        "code": "10",
+        "label": "Unpaid family worker"
+      },
+      {
+        "code": "11",
+        "label": "Domestic employee (house help)"
+      },
+      {
+        "code": "12",
+        "label": "Apprentice_Intern"
+      },
+      {
+        "code": "13",
+        "label": "Dependant"
+      }
+    ],
+    "labor_category": [
+      {
+        "code": "1",
+        "label": "Agriculture, forestry and fishing"
+      },
+      {
+        "code": "2",
+        "label": "Mining and quarrying"
+      },
+      {
+        "code": "3",
+        "label": "Manufacturing"
+      },
+      {
+        "code": "4",
+        "label": "Electricity, gas, steam and air conditioning supply"
+      },
+      {
+        "code": "5",
+        "label": "Water supply; sewerage, waste management and remediation activities"
+      },
+      {
+        "code": "6",
+        "label": "Construction"
+      },
+      {
+        "code": "7",
+        "label": "Wholesale and retail trade; repair of motor vehicles and motorcycles"
+      },
+      {
+        "code": "8",
+        "label": "Transportation and storage"
+      },
+      {
+        "code": "9",
+        "label": "Accommodation and food service activities"
+      },
+      {
+        "code": "10",
+        "label": "Information and communication"
+      },
+      {
+        "code": "11",
+        "label": "Financial and insurance activities"
+      },
+      {
+        "code": "12",
+        "label": "Real estate activities"
+      },
+      {
+        "code": "13",
+        "label": "Professional, scientific and technical activities"
+      },
+      {
+        "code": "14",
+        "label": "Administrative and support service activities"
+      },
+      {
+        "code": "15",
+        "label": "Public administration and defence; compulsory social security"
+      },
+      {
+        "code": "16",
+        "label": "Education"
+      },
+      {
+        "code": "17",
+        "label": "Human health and social work activities"
+      },
+      {
+        "code": "18",
+        "label": "Arts, entertainment and recreation"
+      },
+      {
+        "code": "19",
+        "label": "Other service activities"
+      }
+    ],
+    "labor_agriculture": [
+      {
+        "code": "1",
+        "label": "Growing of non-perennial crops"
+      },
+      {
+        "code": "2",
+        "label": "Growing of perennial crops"
+      },
+      {
+        "code": "3",
+        "label": "Plant propagation"
+      },
+      {
+        "code": "4",
+        "label": "Animal production"
+      },
+      {
+        "code": "5",
+        "label": "Mixed farming"
+      },
+      {
+        "code": "6",
+        "label": "Support activities to agriculture and post-harvest crop activities"
+      },
+      {
+        "code": "7",
+        "label": "Hunting, trapping and related service activities"
+      },
+      {
+        "code": "8",
+        "label": "Silviculture and other forestry activities"
+      },
+      {
+        "code": "9",
+        "label": "Logging"
+      },
+      {
+        "code": "10",
+        "label": "Gathering of non-wood forest products"
+      },
+      {
+        "code": "11",
+        "label": "Support services to forestry"
+      },
+      {
+        "code": "12",
+        "label": "Fishing"
+      },
+      {
+        "code": "13",
+        "label": "Aquaculture"
+      }
+    ],
+    "labor_mining": [
+      {
+        "code": "1",
+        "label": "Mining of hard coal"
+      },
+      {
+        "code": "2",
+        "label": "Mining of lignite"
+      },
+      {
+        "code": "3",
+        "label": "Extraction of crude petroleum"
+      },
+      {
+        "code": "4",
+        "label": "Extraction of natural gas"
+      },
+      {
+        "code": "5",
+        "label": "Mining of iron ores"
+      },
+      {
+        "code": "6",
+        "label": "Mining of non-ferrous metal ores"
+      },
+      {
+        "code": "7",
+        "label": "Quarrying of stone, sand and clay"
+      },
+      {
+        "code": "8",
+        "label": "Mining and quarrying n.e.c."
+      },
+      {
+        "code": "9",
+        "label": "Support activities for petroleum and natural gas extraction"
+      },
+      {
+        "code": "10",
+        "label": "Support activities for other mining and quarrying"
+      }
+    ],
+    "labor_manufacturing": [
+      {
+        "code": "1",
+        "label": "Processing and preserving of meat"
+      },
+      {
+        "code": "2",
+        "label": "Processing and preserving of fish, crustaceans and molluscs"
+      },
+      {
+        "code": "3",
+        "label": "Processing and preserving of fruit and vegetables"
+      },
+      {
+        "code": "4",
+        "label": "Manufacture of vegetable and animal oils and fats"
+      },
+      {
+        "code": "5",
+        "label": "Manufacture of dairy products"
+      },
+      {
+        "code": "6",
+        "label": "Manufacture of grain mill products, starches and starch products"
+      },
+      {
+        "code": "7",
+        "label": "Manufacture of other food products"
+      },
+      {
+        "code": "8",
+        "label": "Manufacture of prepared animal feeds"
+      },
+      {
+        "code": "9",
+        "label": "Manufacture of tobacco products"
+      },
+      {
+        "code": "10",
+        "label": "Spinning, weaving and finishing of textiles"
+      },
+      {
+        "code": "11",
+        "label": "Manufacture of other textiles"
+      },
+      {
+        "code": "12",
+        "label": "Manufacture of wearing apparel, except fur apparel"
+      },
+      {
+        "code": "13",
+        "label": "Manufacture of articles of fur"
+      },
+      {
+        "code": "14",
+        "label": "Manufacture of knitted and crocheted apparel"
+      },
+      {
+        "code": "15",
+        "label": "Tanning and dressing of leather; manufacture of luggage, handbags, saddlery and harness; dressing and dyeing of fur"
+      },
+      {
+        "code": "16",
+        "label": "Manufacture of footwear"
+      },
+      {
+        "code": "17",
+        "label": "Sawmilling and planing of wood"
+      },
+      {
+        "code": "18",
+        "label": "Manufacture of products of wood, cork, straw and plaiting materials"
+      },
+      {
+        "code": "19",
+        "label": "Printing and service activities related to printing"
+      },
+      {
+        "code": "20",
+        "label": "Reproduction of recorded media"
+      },
+      {
+        "code": "21",
+        "label": "Manufacture of coke oven products"
+      },
+      {
+        "code": "22",
+        "label": "Manufacture of refined petroleum products"
+      },
+      {
+        "code": "23",
+        "label": "Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics and synthetic rubber in primary forms"
+      },
+      {
+        "code": "24",
+        "label": "Manufacture of other chemical products"
+      },
+      {
+        "code": "25",
+        "label": "Manufacture of man-made fibres"
+      },
+      {
+        "code": "26",
+        "label": "Manufacture of pharmaceuticals, medicinal chemical and botanical products"
+      },
+      {
+        "code": "27",
+        "label": "Manufacture of rubber products"
+      },
+      {
+        "code": "28",
+        "label": "Manufacture of plastics products"
+      },
+      {
+        "code": "29",
+        "label": "Manufacture of glass and glass products"
+      },
+      {
+        "code": "30",
+        "label": "Manufacture of non-metallic mineral products n.e.c."
+      },
+      {
+        "code": "31",
+        "label": "Manufacture of basic iron and steel"
+      },
+      {
+        "code": "32",
+        "label": "Manufacture of basic precious and other non-ferrous metals"
+      },
+      {
+        "code": "33",
+        "label": "Casting of metals"
+      },
+      {
+        "code": "34",
+        "label": "Manufacture of structural metal products, tanks, reservoirs and steam generators"
+      },
+      {
+        "code": "35",
+        "label": "Manufacture of weapons and ammunition"
+      },
+      {
+        "code": "36",
+        "label": "Manufacture of other fabricated metal products; metalworking service activities"
+      },
+      {
+        "code": "37",
+        "label": "Manufacture of electronic components and boards"
+      },
+      {
+        "code": "38",
+        "label": "Manufacture of computers and peripheral equipment"
+      },
+      {
+        "code": "39",
+        "label": "Manufacture of communication equipment"
+      },
+      {
+        "code": "40",
+        "label": "Manufacture of consumer electronics"
+      },
+      {
+        "code": "41",
+        "label": "Manufacture of measuring, testing, navigating and control equipment; watches and clocks"
+      },
+      {
+        "code": "42",
+        "label": "Manufacture of irradiation, electromedical and electrotherapeutic equipment"
+      },
+      {
+        "code": "43",
+        "label": "Manufacture of optical instruments and photographic equipment"
+      },
+      {
+        "code": "44",
+        "label": "Manufacture of magnetic and optical media"
+      },
+      {
+        "code": "45",
+        "label": "Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus"
+      },
+      {
+        "code": "46",
+        "label": "Manufacture of batteries and accumulators"
+      },
+      {
+        "code": "47",
+        "label": "Manufacture of wiring and wiring devices"
+      },
+      {
+        "code": "48",
+        "label": "Manufacture of electric lighting equipment"
+      },
+      {
+        "code": "49",
+        "label": "Manufacture of domestic appliances"
+      },
+      {
+        "code": "50",
+        "label": "Manufacture of other electrical equipment"
+      },
+      {
+        "code": "51",
+        "label": "Manufacture of general-purpose machinery"
+      },
+      {
+        "code": "52",
+        "label": "Manufacture of special-purpose machinery"
+      },
+      {
+        "code": "53",
+        "label": "Manufacture of motor vehicles"
+      },
+      {
+        "code": "54",
+        "label": "Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers"
+      },
+      {
+        "code": "55",
+        "label": "Manufacture of parts and accessories for motor vehicles"
+      },
+      {
+        "code": "56",
+        "label": "Building of ships and boats"
+      },
+      {
+        "code": "57",
+        "label": "Manufacture of railway locomotives and rolling stock"
+      },
+      {
+        "code": "58",
+        "label": "Manufacture of air and spacecraft and related machinery"
+      },
+      {
+        "code": "59",
+        "label": "Manufacture of military fighting vehicles"
+      },
+      {
+        "code": "60",
+        "label": "Manufacture of transport equipment n.e.c."
+      },
+      {
+        "code": "61",
+        "label": "Manufacture of furniture"
+      },
+      {
+        "code": "62",
+        "label": "Manufacture of jewellery, bijouterie and related articles"
+      },
+      {
+        "code": "63",
+        "label": "Manufacture of musical instruments"
+      },
+      {
+        "code": "64",
+        "label": "Manufacture of sports goods"
+      },
+      {
+        "code": "65",
+        "label": "Manufacture of games and toys"
+      },
+      {
+        "code": "66",
+        "label": "Manufacture of medical and dental instruments and supplies"
+      },
+      {
+        "code": "67",
+        "label": "Other manufacturing n.e.c."
+      },
+      {
+        "code": "68",
+        "label": "Repair of fabricated metal products, machinery and equipment"
+      },
+      {
+        "code": "69",
+        "label": "Installation of industrial machinery and equipment"
+      }
+    ],
+    "labor_electricity": [
+      {
+        "code": "1",
+        "label": "Electric power generation, transmission and distribution"
+      },
+      {
+        "code": "2",
+        "label": "Manufacture of gas; distribution of gaseous fuels through mains"
+      },
+      {
+        "code": "3",
+        "label": "Steam and air conditioning supply"
+      }
+    ],
+    "labor_water": [
+      {
+        "code": "1",
+        "label": "Water collection, treatment and supply"
+      },
+      {
+        "code": "2",
+        "label": "Sewerage"
+      },
+      {
+        "code": "3",
+        "label": "Waste collection"
+      },
+      {
+        "code": "4",
+        "label": "Waste treatment and disposal"
+      },
+      {
+        "code": "5",
+        "label": "Materials recovery"
+      },
+      {
+        "code": "6",
+        "label": "Remediation activities and other waste management services"
+      }
+    ],
+    "labor_construction": [
+      {
+        "code": "1",
+        "label": "Construction of buildings"
+      },
+      {
+        "code": "2",
+        "label": "Construction of roads and railways"
+      },
+      {
+        "code": "3",
+        "label": "Construction of utility projects"
+      },
+      {
+        "code": "4",
+        "label": "Construction of other civil engineering projects"
+      },
+      {
+        "code": "5",
+        "label": "Demolition and site preparation"
+      },
+      {
+        "code": "6",
+        "label": "Electrical, plumbing and other construction installation activities"
+      },
+      {
+        "code": "7",
+        "label": "Building completion and finishing"
+      },
+      {
+        "code": "8",
+        "label": "Other specialized construction activities"
+      }
+    ],
+    "labor_wholesale": [
+      {
+        "code": "1",
+        "label": "Sale of motor vehicles"
+      },
+      {
+        "code": "2",
+        "label": "Sale of motor vehicle parts and accessories"
+      },
+      {
+        "code": "3",
+        "label": "Sale, maintenance and repair of motorcycles and related parts and accessories"
+      },
+      {
+        "code": "4",
+        "label": "Wholesale on a fee or contract basis"
+      },
+      {
+        "code": "5",
+        "label": "Wholesale of agricultural raw materials and live animals"
+      },
+      {
+        "code": "6",
+        "label": "Wholesale of food, beverages and tobacco"
+      },
+      {
+        "code": "7",
+        "label": "Wholesale of household goods"
+      },
+      {
+        "code": "8",
+        "label": "Wholesale of machinery, equipment and supplies"
+      },
+      {
+        "code": "9",
+        "label": "Other specialized wholesale"
+      },
+      {
+        "code": "10",
+        "label": "Non-specialized wholesale trade"
+      },
+      {
+        "code": "11",
+        "label": "Retail sale in non-specialized stores"
+      },
+      {
+        "code": "12",
+        "label": "Retail sale of food, beverages and tobacco in specialized stores"
+      },
+      {
+        "code": "13",
+        "label": "Retail sale of automotive fuel in specialized stores"
+      },
+      {
+        "code": "14",
+        "label": "Retail sale of information and communications equipment in specialized stores"
+      },
+      {
+        "code": "15",
+        "label": "Retail sale of other household equipment in specialized stores"
+      },
+      {
+        "code": "16",
+        "label": "Retail sale of cultural and recreation goods in specialized stores"
+      },
+      {
+        "code": "17",
+        "label": "Retail sale of other goods in specialized stores"
+      },
+      {
+        "code": "18",
+        "label": "Retail sale via stalls and markets"
+      },
+      {
+        "code": "19",
+        "label": "Retail trade not in stores, stalls or markets"
+      }
+    ],
+    "labor_transportation": [
+      {
+        "code": "1",
+        "label": "Transport via railways"
+      },
+      {
+        "code": "2",
+        "label": "Other land transport"
+      },
+      {
+        "code": "3",
+        "label": "Transport via pipeline"
+      },
+      {
+        "code": "4",
+        "label": "Sea and coastal water transport"
+      },
+      {
+        "code": "5",
+        "label": "Inland water transport"
+      },
+      {
+        "code": "6",
+        "label": "Passenger air transport"
+      },
+      {
+        "code": "7",
+        "label": "Freight air transport"
+      },
+      {
+        "code": "8",
+        "label": "Warehousing and storage"
+      },
+      {
+        "code": "9",
+        "label": "Support activities for transportation"
+      },
+      {
+        "code": "10",
+        "label": "Postal activities"
+      },
+      {
+        "code": "11",
+        "label": "Courier activities"
+      }
+    ],
+    "labor_accommodation": [
+      {
+        "code": "1",
+        "label": "Short term accommodation activities"
+      },
+      {
+        "code": "2",
+        "label": "Camping grounds, recreational vehicle parks and trailer parks"
+      },
+      {
+        "code": "3",
+        "label": "Other accommodation"
+      },
+      {
+        "code": "4",
+        "label": "Restaurants and mobile food service activities"
+      },
+      {
+        "code": "5",
+        "label": "Event catering and other food service activities"
+      },
+      {
+        "code": "6",
+        "label": "Beverage serving activities"
+      }
+    ],
+    "labor_information": [
+      {
+        "code": "1",
+        "label": "Publishing of books, periodicals and other publishing activities"
+      },
+      {
+        "code": "2",
+        "label": "Software publishing"
+      },
+      {
+        "code": "3",
+        "label": "Motion picture, video and television programme activities"
+      },
+      {
+        "code": "4",
+        "label": "Sound recording and music publishing activities"
+      },
+      {
+        "code": "5",
+        "label": "Radio broadcasting"
+      },
+      {
+        "code": "6",
+        "label": "Television programming and broadcasting activities"
+      },
+      {
+        "code": "7",
+        "label": "Wired telecommunications activities"
+      },
+      {
+        "code": "8",
+        "label": "Wireless telecommunications activities"
+      },
+      {
+        "code": "9",
+        "label": "Satellite telecommunications activities"
+      },
+      {
+        "code": "10",
+        "label": "Other telecommunications activities"
+      },
+      {
+        "code": "11",
+        "label": "Data processing, hosting and related activities; web portals"
+      },
+      {
+        "code": "12",
+        "label": "Other information service activities"
+      }
+    ],
+    "labor_financial": [
+      {
+        "code": "1",
+        "label": "Monetary intermediation"
+      },
+      {
+        "code": "2",
+        "label": "Activities of holding companies"
+      },
+      {
+        "code": "3",
+        "label": "Trusts, funds and similar financial entities"
+      },
+      {
+        "code": "4",
+        "label": "Other financial service activities, except insurance and pension funding activities"
+      },
+      {
+        "code": "5",
+        "label": "Insurance"
+      },
+      {
+        "code": "6",
+        "label": "Reinsurance"
+      },
+      {
+        "code": "7",
+        "label": "Pension funding"
+      },
+      {
+        "code": "8",
+        "label": "Activities auxiliary to financial service activities, except insurance and pension funding"
+      },
+      {
+        "code": "9",
+        "label": "Activities auxiliary to insurance and pension funding"
+      },
+      {
+        "code": "10",
+        "label": "Fund management activities"
+      }
+    ],
+    "labor_real": [
+      {
+        "code": "1",
+        "label": "Real estate activities with own or leased property"
+      }
+    ],
+    "labor_professional": [
+      {
+        "code": "1",
+        "label": "Legal activities"
+      },
+      {
+        "code": "2",
+        "label": "Accounting, bookkeeping and auditing activities; tax consultancy"
+      },
+      {
+        "code": "3",
+        "label": "Activities of head offices"
+      },
+      {
+        "code": "4",
+        "label": "Management consultancy activities"
+      },
+      {
+        "code": "5",
+        "label": "Architectural and engineering activities and related technical consultancy"
+      },
+      {
+        "code": "6",
+        "label": "Technical testing and analysis"
+      },
+      {
+        "code": "7",
+        "label": "Research and experimental development on natural sciences and engineering"
+      },
+      {
+        "code": "8",
+        "label": "Research and experimental development on social sciences and humanities"
+      },
+      {
+        "code": "9",
+        "label": "Advertising"
+      },
+      {
+        "code": "10",
+        "label": "Market research and public opinion polling"
+      },
+      {
+        "code": "11",
+        "label": "Specialized design activities"
+      },
+      {
+        "code": "12",
+        "label": "Photographic activities"
+      },
+      {
+        "code": "13",
+        "label": "Other professional, scientific and technical activities n.e.c."
+      },
+      {
+        "code": "14",
+        "label": "Veterinary activities"
+      }
+    ],
+    "labor_administrative": [
+      {
+        "code": "1",
+        "label": "Renting and leasing of motor vehicles"
+      },
+      {
+        "code": "2",
+        "label": "Renting and leasing of personal and household goods"
+      },
+      {
+        "code": "3",
+        "label": "Renting and leasing of other machinery, equipment and tangible goods"
+      },
+      {
+        "code": "4",
+        "label": "Leasing of intellectual property and similar products, except copyrighted works"
+      },
+      {
+        "code": "5",
+        "label": "Activities of employment placement agencies"
+      },
+      {
+        "code": "6",
+        "label": "Temporary employment agency activities"
+      },
+      {
+        "code": "7",
+        "label": "Other human resources provision"
+      },
+      {
+        "code": "8",
+        "label": "Travel agency and tour operator activities"
+      },
+      {
+        "code": "9",
+        "label": "Other reservation service and related activities"
+      },
+      {
+        "code": "10",
+        "label": "Private security activities"
+      },
+      {
+        "code": "11",
+        "label": "Security systems service activities"
+      },
+      {
+        "code": "12",
+        "label": "Investigation activities"
+      },
+      {
+        "code": "13",
+        "label": "Combined facilities support activities"
+      },
+      {
+        "code": "14",
+        "label": "Cleaning activities"
+      },
+      {
+        "code": "15",
+        "label": "Landscape care and maintenance service activities"
+      },
+      {
+        "code": "16",
+        "label": "Office administrative and support activities"
+      },
+      {
+        "code": "17",
+        "label": "Activities of call centres"
+      },
+      {
+        "code": "18",
+        "label": "Organization of conventions and trade shows"
+      },
+      {
+        "code": "19",
+        "label": "Business support service activities n.e.c."
+      }
+    ],
+    "labor_public": [
+      {
+        "code": "1",
+        "label": "Administration of the State and the economic and social policy of the community"
+      }
+    ],
+    "labor_education": [
+      {
+        "code": "1",
+        "label": "Pre-primary and primary education"
+      }
+    ],
+    "labor_human": [
+      {
+        "code": "1",
+        "label": "Hospital activities"
+      }
+    ],
+    "labor_arts": [
+      {
+        "code": "1",
+        "label": "Creative, arts and entertainment activities"
+      }
+    ],
+    "labor_other": [
+      {
+        "code": "1",
+        "label": "Activities of business, employers and professional membership organizations"
+      }
+    ],
+    "education": [
+      {
+        "code": "1",
+        "label": "None"
+      },
+      {
+        "code": "2",
+        "label": "Pre-school"
+      },
+      {
+        "code": "3",
+        "label": "Primary"
+      },
+      {
+        "code": "4",
+        "label": "Junior Secondary"
+      },
+      {
+        "code": "5",
+        "label": "Senior Secondary"
+      },
+      {
+        "code": "6",
+        "label": "Vocational / Technical"
+      },
+      {
+        "code": "7",
+        "label": "Degree (University)"
+      },
+      {
+        "code": "8",
+        "label": "Masters"
+      },
+      {
+        "code": "9",
+        "label": "PhD"
+      }
+    ],
+    "grade": [
+      {
+        "code": "1",
+        "label": "Pre-school"
+      },
+      {
+        "code": "2",
+        "label": "Primary 1"
+      },
+      {
+        "code": "3",
+        "label": "Primary 2"
+      },
+      {
+        "code": "4",
+        "label": "Primary 3"
+      },
+      {
+        "code": "5",
+        "label": "Primary 4"
+      },
+      {
+        "code": "6",
+        "label": "Primary 5"
+      },
+      {
+        "code": "7",
+        "label": "Primary 6"
+      },
+      {
+        "code": "8",
+        "label": "JSS 1"
+      },
+      {
+        "code": "9",
+        "label": "JSS 2"
+      },
+      {
+        "code": "10",
+        "label": "JSS 3"
+      },
+      {
+        "code": "11",
+        "label": "SSS 1"
+      },
+      {
+        "code": "12",
+        "label": "SSS 2"
+      },
+      {
+        "code": "13",
+        "label": "SSS 3"
+      },
+      {
+        "code": "14",
+        "label": "Vocational / Technical"
+      },
+      {
+        "code": "15",
+        "label": "Teacher Training"
+      },
+      {
+        "code": "16",
+        "label": "Nursing"
+      },
+      {
+        "code": "17",
+        "label": "Polytechnic"
+      },
+      {
+        "code": "18",
+        "label": "University"
+      },
+      {
+        "code": "19",
+        "label": "Masters"
+      },
+      {
+        "code": "20",
+        "label": "PhD"
+      }
+    ],
+    "distance": [
+      {
+        "code": "0",
+        "label": "Within (less than 15 mins)"
+      },
+      {
+        "code": "1",
+        "label": "Close by (16-30mins)"
+      },
+      {
+        "code": "2",
+        "label": "Far off (31+mins)"
+      }
+    ],
+    "disability": [
+      {
+        "code": "1",
+        "label": "Blind"
+      },
+      {
+        "code": "2",
+        "label": "Deaf"
+      },
+      {
+        "code": "3",
+        "label": "Physical disability"
+      },
+      {
+        "code": "4",
+        "label": "Mentally ill"
+      },
+      {
+        "code": "5",
+        "label": "Epilepsy"
+      },
+      {
+        "code": "6",
+        "label": "Dumb_Speech"
+      },
+      {
+        "code": "7",
+        "label": "Autism"
+      },
+      {
+        "code": "8",
+        "label": "Other"
+      }
+    ],
+    "chronicallyill": [
+      {
+        "code": "1",
+        "label": "Cancer"
+      },
+      {
+        "code": "2",
+        "label": "Diabetes"
+      },
+      {
+        "code": "3",
+        "label": "Tuberculosis"
+      },
+      {
+        "code": "4",
+        "label": "HIV_AIDS"
+      },
+      {
+        "code": "5",
+        "label": "Heart disease"
+      },
+      {
+        "code": "6",
+        "label": "Hepatitis"
+      },
+      {
+        "code": "7",
+        "label": "Leprosy"
+      },
+      {
+        "code": "8",
+        "label": "Other"
+      }
+    ],
+    "roof": [
+      {
+        "code": "1",
+        "label": "Palm leaves_Raffia_Thatch"
+      },
+      {
+        "code": "2",
+        "label": "Wood"
+      },
+      {
+        "code": "3",
+        "label": "Corrugated iron sheets"
+      },
+      {
+        "code": "4",
+        "label": "Cement_Concrete"
+      },
+      {
+        "code": "5",
+        "label": "Roofing tiles"
+      },
+      {
+        "code": "6",
+        "label": "Bamboo"
+      },
+      {
+        "code": "7",
+        "label": "Mud"
+      }
+    ],
+    "floor": [
+      {
+        "code": "1",
+        "label": "Earth_Mud"
+      },
+      {
+        "code": "2",
+        "label": "Wood_Tile"
+      },
+      {
+        "code": "3",
+        "label": "Plank"
+      },
+      {
+        "code": "4",
+        "label": "Concrete"
+      },
+      {
+        "code": "5",
+        "label": "Straw"
+      }
+    ],
+    "light": [
+      {
+        "code": "1",
+        "label": "Kerosene"
+      },
+      {
+        "code": "2",
+        "label": "Gas"
+      },
+      {
+        "code": "3",
+        "label": "Electricity"
+      },
+      {
+        "code": "4",
+        "label": "Generator"
+      },
+      {
+        "code": "5",
+        "label": "Solar Panel"
+      },
+      {
+        "code": "6",
+        "label": "Battery"
+      },
+      {
+        "code": "7",
+        "label": "Candle"
+      },
+      {
+        "code": "8",
+        "label": "Firewood"
+      }
+    ],
+    "cook": [
+      {
+        "code": "1",
+        "label": "Firewood"
+      },
+      {
+        "code": "2",
+        "label": "Charcoal"
+      },
+      {
+        "code": "3",
+        "label": "Kerosene_Oil"
+      },
+      {
+        "code": "4",
+        "label": "Gas"
+      },
+      {
+        "code": "5",
+        "label": "Electricity"
+      },
+      {
+        "code": "6",
+        "label": "Crop Residue_Saw dust"
+      },
+      {
+        "code": "7",
+        "label": "Animal Waste"
+      }
+    ],
+    "drink": [
+      {
+        "code": "1",
+        "label": "Piped into Dwelling"
+      },
+      {
+        "code": "2",
+        "label": "Piped into yard"
+      },
+      {
+        "code": "3",
+        "label": "Public tap"
+      },
+      {
+        "code": "4",
+        "label": "Tube Well_Borehole"
+      },
+      {
+        "code": "5",
+        "label": "Protected Dug Well"
+      },
+      {
+        "code": "6",
+        "label": "Unprotected Dug Well"
+      },
+      {
+        "code": "7",
+        "label": "Protected Spring"
+      },
+      {
+        "code": "8",
+        "label": "Unprotected Spring"
+      },
+      {
+        "code": "9",
+        "label": "Rain Water"
+      },
+      {
+        "code": "10",
+        "label": "Tanker-truck"
+      },
+      {
+        "code": "11",
+        "label": "With Small Cart_Drum"
+      },
+      {
+        "code": "12",
+        "label": "Surface Water"
+      },
+      {
+        "code": "13",
+        "label": "Bottled Water"
+      },
+      {
+        "code": "14",
+        "label": "Sachet Water"
+      },
+      {
+        "code": "15",
+        "label": "River_Stream_Pond"
+      }
+    ],
+    "toilet": [
+      {
+        "code": "1",
+        "label": "Flush to Piped Sewer System"
+      },
+      {
+        "code": "2",
+        "label": "Flush to Septic Tank"
+      },
+      {
+        "code": "3",
+        "label": "Flush to Pit Latrine"
+      },
+      {
+        "code": "4",
+        "label": "Flush to Somewhere else"
+      },
+      {
+        "code": "5",
+        "label": "Flush to Unknown Place"
+      },
+      {
+        "code": "6",
+        "label": "VIP Latrine"
+      },
+      {
+        "code": "7",
+        "label": "Pit Latrine with Slab"
+      },
+      {
+        "code": "8",
+        "label": "Pit Latrine without Slab"
+      },
+      {
+        "code": "9",
+        "label": "Composting Toilet"
+      },
+      {
+        "code": "10",
+        "label": "Bucket"
+      },
+      {
+        "code": "11",
+        "label": "Hanging_Floating Toilet_Latrine"
+      },
+      {
+        "code": "12",
+        "label": "No Facilities_Bush_Field"
+      }
+    ],
+    "devicetype": [
+      {
+        "code": "1",
+        "label": "Bucket"
+      },
+      {
+        "code": "2",
+        "label": "Cistern_Holding tank"
+      }
+    ],
+    "outcome": [
+      {
+        "code": "1",
+        "label": "Completed"
+      },
+      {
+        "code": "2",
+        "label": "Postponed"
+      },
+      {
+        "code": "3",
+        "label": "Refused"
+      },
+      {
+        "code": "4",
+        "label": "Dwelling not found"
+      },
+      {
+        "code": "5",
+        "label": "No household member at home or competent to answer"
+      },
+      {
+        "code": "6",
+        "label": "Entire household absent for extended period of time"
+      },
+      {
+        "code": "7",
+        "label": "Dwelling vacant or address not a dwelling"
+      },
+      {
+        "code": "8",
+        "label": "Dwelling destroyed"
+      }
+    ],
+    "crop": [
+      {
+        "code": "1",
+        "label": "Beans (Cowpea)"
+      },
+      {
+        "code": "2",
+        "label": "Cashew"
+      },
+      {
+        "code": "3",
+        "label": "Cassava"
+      },
+      {
+        "code": "4",
+        "label": "Cocoa"
+      },
+      {
+        "code": "5",
+        "label": "Cocoyam"
+      },
+      {
+        "code": "6",
+        "label": "Cottons"
+      },
+      {
+        "code": "7",
+        "label": "Groundnut"
+      },
+      {
+        "code": "8",
+        "label": "Guinea corn"
+      },
+      {
+        "code": "9",
+        "label": "Kolanut"
+      },
+      {
+        "code": "10",
+        "label": "Maize (Corn)"
+      },
+      {
+        "code": "11",
+        "label": "Millet"
+      },
+      {
+        "code": "12",
+        "label": "Oil Palm"
+      },
+      {
+        "code": "13",
+        "label": "Potatoes"
+      },
+      {
+        "code": "14",
+        "label": "Rice"
+      },
+      {
+        "code": "15",
+        "label": "Rubber"
+      },
+      {
+        "code": "16",
+        "label": "Sesame (Beniseed)"
+      },
+      {
+        "code": "17",
+        "label": "Soybeans"
+      },
+      {
+        "code": "18",
+        "label": "Sugarcane"
+      },
+      {
+        "code": "19",
+        "label": "Tobacco"
+      },
+      {
+        "code": "20",
+        "label": "Yam"
+      }
+    ],
+    "outofschoolgrade": [
+      {
+        "code": "0",
+        "label": "Never enrolled"
+      },
+      {
+        "code": "1",
+        "label": "Pre-school"
+      },
+      {
+        "code": "2",
+        "label": "Primary 1"
+      },
+      {
+        "code": "3",
+        "label": "Primary 2"
+      },
+      {
+        "code": "4",
+        "label": "Primary 3"
+      },
+      {
+        "code": "5",
+        "label": "Primary 4"
+      },
+      {
+        "code": "6",
+        "label": "Primary 5"
+      },
+      {
+        "code": "7",
+        "label": "Primary 6"
+      },
+      {
+        "code": "8",
+        "label": "JSS 1"
+      },
+      {
+        "code": "9",
+        "label": "JSS 2"
+      },
+      {
+        "code": "10",
+        "label": "JSS 3"
+      },
+      {
+        "code": "11",
+        "label": "SSS 1"
+      },
+      {
+        "code": "12",
+        "label": "SSS 2"
+      }
+    ],
+    "years": [
+      {
+        "code": "2025",
+        "label": "2025"
+      },
+      {
+        "code": "2024",
+        "label": "2024"
+      },
+      {
+        "code": "2023",
+        "label": "2023"
+      },
+      {
+        "code": "2022",
+        "label": "2022"
+      },
+      {
+        "code": "2021",
+        "label": "2021"
+      },
+      {
+        "code": "2020",
+        "label": "2020"
+      },
+      {
+        "code": "2019",
+        "label": "2019"
+      },
+      {
+        "code": "2018",
+        "label": "2018"
+      },
+      {
+        "code": "2017",
+        "label": "2017"
+      },
+      {
+        "code": "2016",
+        "label": "2016"
+      },
+      {
+        "code": "2015",
+        "label": "2015"
+      },
+      {
+        "code": "2014",
+        "label": "2014"
+      },
+      {
+        "code": "2013",
+        "label": "2013"
+      }
+    ],
+    "insurance": [
+      {
+        "code": "0",
+        "label": "No"
+      },
+      {
+        "code": "1",
+        "label": "Yes"
+      },
+      {
+        "code": "2",
+        "label": "Don't know / Not sure"
+      }
+    ],
+    "insurance_type": [
+      {
+        "code": "1",
+        "label": "Beneficiary of State Social Health Insurance Scheme (non-contributory)"
+      },
+      {
+        "code": "2",
+        "label": "Community Based Health Insurance (CBHI)"
+      },
+      {
+        "code": "3",
+        "label": "Through employer  in the public sector (States/LGA)"
+      },
+      {
+        "code": "4",
+        "label": "State Social Health Insurance Scheme you pay yourself (contributory)"
+      },
+      {
+        "code": "5",
+        "label": "Through employer  in the public sector (Federal)"
+      },
+      {
+        "code": "6",
+        "label": "NHIA individual/family/group/retiree plan you pay yourself (GIFSHIP)"
+      },
+      {
+        "code": "7",
+        "label": "Private Health Plan (through HMO)"
+      },
+      {
+        "code": "8",
+        "label": "Others"
+      },
+      {
+        "code": "9",
+        "label": "Don’t know/Not sure"
+      }
+    ],
+    "food_nutrition_support": [
+      {
+        "code": "1",
+        "label": "Treatment of malnourished children with RUTF"
+      },
+      {
+        "code": "2",
+        "label": "In-kind food distribution"
+      },
+      {
+        "code": "3",
+        "label": "In-cash distribution"
+      },
+      {
+        "code": "4",
+        "label": "Don’t know"
+      }
+    ],
+    "livelihoods": [
+      {
+        "code": "1",
+        "label": "Rain-fed crop farming"
+      },
+      {
+        "code": "2",
+        "label": "Irrigated farming"
+      },
+      {
+        "code": "3",
+        "label": "Livestock"
+      },
+      {
+        "code": "4",
+        "label": "Fishing"
+      },
+      {
+        "code": "5",
+        "label": "Informal trade/services"
+      },
+      {
+        "code": "6",
+        "label": "Salaried (public or private)"
+      },
+      {
+        "code": "7",
+        "label": "Remittances/pensions"
+      },
+      {
+        "code": "8",
+        "label": "Other (specify)"
+      }
+    ],
+    "shocks": [
+      {
+        "code": "1",
+        "label": "Flood"
+      },
+      {
+        "code": "2",
+        "label": "Drought"
+      },
+      {
+        "code": "3",
+        "label": "Storm"
+      },
+      {
+        "code": "4",
+        "label": "Conflict/Violence"
+      },
+      {
+        "code": "5",
+        "label": "Epidemic"
+      },
+      {
+        "code": "6",
+        "label": "Landslide/erosion"
+      },
+      {
+        "code": "7",
+        "label": "Fire"
+      },
+      {
+        "code": "8",
+        "label": "Other (specify)"
+      }
+    ],
+    "mechanisms": [
+      {
+        "code": "1",
+        "label": "Sale of livestock"
+      },
+      {
+        "code": "2",
+        "label": "Sale of land"
+      },
+      {
+        "code": "3",
+        "label": "Sale of other property"
+      },
+      {
+        "code": "4",
+        "label": "Sent children to live with friends"
+      },
+      {
+        "code": "5",
+        "label": "Withdrew children from school"
+      },
+      {
+        "code": "6",
+        "label": "Engaged in additional income generating activities"
+      },
+      {
+        "code": "7",
+        "label": "Received assistance from friends and family"
+      },
+      {
+        "code": "8",
+        "label": "Borrowed from friends and family"
+      },
+      {
+        "code": "9",
+        "label": "Took a loan from a financial institution"
+      },
+      {
+        "code": "10",
+        "label": "Migrated for work"
+      },
+      {
+        "code": "11",
+        "label": "Credited purchases"
+      },
+      {
+        "code": "12",
+        "label": "Delayed payment obligations"
+      },
+      {
+        "code": "13",
+        "label": "Sold harvest in advance"
+      },
+      {
+        "code": "14",
+        "label": "Reduced food consumption"
+      },
+      {
+        "code": "15",
+        "label": "Reduced non-food consumption"
+      },
+      {
+        "code": "16",
+        "label": "Relied on savings"
+      },
+      {
+        "code": "17",
+        "label": "Received assistance from NGO"
+      },
+      {
+        "code": "18",
+        "label": "Took advance payment from employer"
+      },
+      {
+        "code": "19",
+        "label": "Received assistance from government"
+      },
+      {
+        "code": "20",
+        "label": "Was covered by insurance policy"
+      },
+      {
+        "code": "21",
+        "label": "Did nothing"
+      },
+      {
+        "code": "22",
+        "label": "Other (specify)"
+      }
+    ],
+    "muac_category": [
+      {
+        "code": "1",
+        "label": "Green"
+      },
+      {
+        "code": "2",
+        "label": "Yellow"
+      },
+      {
+        "code": "3",
+        "label": "Red"
+      }
+    ],
+    "healthproblem": [
+      {
+        "code": "1",
+        "label": "No, no difficulty"
+      },
+      {
+        "code": "2",
+        "label": "Yes, some difficulty"
+      },
+      {
+        "code": "3",
+        "label": "Yes, a lot of difficulty"
+      },
+      {
+        "code": "4",
+        "label": "Cannot do at all"
+      }
+    ],
+    "shock_years": [
+      {
+        "code": "1",
+        "label": "2023"
+      },
+      {
+        "code": "2",
+        "label": "2024"
+      },
+      {
+        "code": "3",
+        "label": "2025"
+      }
+    ],
+    "sponsor": [
+      {
+        "code": "1",
+        "label": "UNICEF"
+      },
+      {
+        "code": "2",
+        "label": "GIZ"
+      },
+      {
+        "code": "3",
+        "label": "NG CARES"
+      },
+      {
+        "code": "4",
+        "label": "STATE SPONSORED"
+      },
+      {
+        "code": "5",
+        "label": "AfDB"
+      },
+      {
+        "code": "6",
+        "label": "WORLD FOOD PROGRAMME"
+      },
+      {
+        "code": "7",
+        "label": "Others"
+      }
+    ]
+  },
+  "code_list_match": {
+    "accept": [
+      "code",
+      "label"
+    ],
+    "case_sensitive": false,
+    "store": "code"
+  },
+  "boolean_values": {
+    "true": [
+      "1",
+      "yes",
+      "y",
+      "true"
+    ],
+    "false": [
+      "0",
+      "no",
+      "n",
+      "false"
+    ]
+  },
+  "formula_prefixes": [
+    "=",
+    "+",
+    "-",
+    "@"
+  ],
+  "conditional_rules": [
+    {
+      "id": "nin_type_when_has_nin",
+      "when": [
+        {
+          "field": "has_valid_nin",
+          "equals": true
+        }
+      ],
+      "require": [
+        "nin_type"
+      ],
+      "message": "nin_type is required when has_valid_nin = Yes"
+    },
+    {
+      "id": "nin_when_type_nin",
+      "when": [
+        {
+          "field": "has_valid_nin",
+          "equals": true
+        },
+        {
+          "field": "nin_type",
+          "equals": "1"
+        }
+      ],
+      "require": [
+        "nin"
+      ],
+      "message": "nin is required when ID type is NIN"
+    },
+    {
+      "id": "bank_with_account",
+      "when": [
+        {
+          "field": "account_number",
+          "present": true
+        }
+      ],
+      "require": [
+        "bank_name",
+        "account_name"
+      ],
+      "message": "bank_name and account_name are required with account_number"
+    }
+  ],
+  "duplicate_key": {
+    "primary": [
+      "nin"
+    ],
+    "fallback": [
+      "given_name",
+      "family_name",
+      "birth_date",
+      "nsr_household_serial"
+    ],
+    "keep": "first",
+    "on_repeat": "hold_household",
+    "primary_label": "NIN",
+    "fallback_label": "name, date of birth and household"
+  },
+  "household": {
+    "key_field": "nsr_household_serial",
+    "head": {
+      "field": "relationship_to_head",
+      "code": "1",
+      "exactly_one": true
+    },
+    "member_count_field": "member_count",
+    "hold_whole_household": true,
+    "key_pattern": "^[A-Za-z0-9._/-]{1,100}$",
+    "consent_field": "consent_to_share_data",
+    "same_value_object": "Household",
+    "head_flag_field": "is_household_head",
+    "name_field": "household_name",
+    "name_from": [
+      "given_name",
+      "family_name"
+    ],
+    "max_members": null
+  },
+  "transforms": {
+    "titlecase": {
+      "description": "Capitalise each word"
+    },
+    "phone_e164": {
+      "description": "Local Nigerian mobile numbers to +234",
+      "pattern": "^0([789][01]\\d{8})$",
+      "replace": "+234\\1"
+    }
+  },
+  "multi_value_separators": [
+    ";",
+    "|"
+  ],
+  "masked_value_pattern": "\\*{3,}",
+  "date_formats": [
+    "%Y-%m-%d",
+    "%d/%m/%Y"
+  ],
+  "constants": {
+    "record_status": "ACTIVE",
+    "country_code": "NG"
+  },
+  "record_id": {
+    "prefix": "UPL-",
+    "length": 20,
+    "person_fields": [
+      "nin"
+    ],
+    "fallback_fields": [
+      "given_name",
+      "family_name",
+      "birth_date"
+    ]
+  },
+  "samples": {
+    "description": "Synthetic people for the console's Sample Files. Not real records.",
+    "rows": [
+      {
+        "nsr_household_serial": "SYN-HH-9000000",
+        "household_address": "1 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KN",
+        "state_name": "Kano",
+        "lga_id": "NG-KN-01",
+        "lga_name": "Test LGA 1",
+        "ward": "Ward 1",
+        "community": "Sample Community",
+        "latitude": "9.6394",
+        "longitude": "7.0250",
+        "roof_material": "1",
+        "rooms_occupied": "1",
+        "given_name": "Olumide",
+        "family_name": "Okafor",
+        "birth_date": "1968-04-08",
+        "gender": "Male",
+        "phone_number": "08000000001",
+        "marital_status": "1",
+        "relationship_to_head": "1",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000001"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000000",
+        "household_address": "1 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KN",
+        "state_name": "Kano",
+        "lga_id": "NG-KN-01",
+        "lga_name": "Test LGA 1",
+        "ward": "Ward 1",
+        "community": "Sample Community",
+        "latitude": "9.6394",
+        "longitude": "7.0250",
+        "roof_material": "1",
+        "rooms_occupied": "1",
+        "given_name": "Funmilayo",
+        "family_name": "Okafor",
+        "birth_date": "1964-12-04",
+        "gender": "Female",
+        "phone_number": "08000000002",
+        "marital_status": "1",
+        "relationship_to_head": "2",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000002"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000000",
+        "household_address": "1 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KN",
+        "state_name": "Kano",
+        "lga_id": "NG-KN-01",
+        "lga_name": "Test LGA 1",
+        "ward": "Ward 1",
+        "community": "Sample Community",
+        "latitude": "9.6394",
+        "longitude": "7.0250",
+        "roof_material": "1",
+        "rooms_occupied": "1",
+        "given_name": "Emeka",
+        "family_name": "Okafor",
+        "birth_date": "2012-02-19",
+        "gender": "Male",
+        "phone_number": "08000000003",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000003"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000000",
+        "household_address": "1 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KN",
+        "state_name": "Kano",
+        "lga_id": "NG-KN-01",
+        "lga_name": "Test LGA 1",
+        "ward": "Ward 1",
+        "community": "Sample Community",
+        "latitude": "9.6394",
+        "longitude": "7.0250",
+        "roof_material": "1",
+        "rooms_occupied": "1",
+        "given_name": "Kemi",
+        "family_name": "Okafor",
+        "birth_date": "1995-02-07",
+        "gender": "Female",
+        "phone_number": "08000000004",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000004"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000001",
+        "household_address": "2 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-LA",
+        "state_name": "Lagos",
+        "lga_id": "NG-LA-02",
+        "lga_name": "Test LGA 2",
+        "ward": "Ward 2",
+        "community": "Sample Community",
+        "latitude": "9.2327",
+        "longitude": "7.6020",
+        "roof_material": "1",
+        "rooms_occupied": "2",
+        "given_name": "Chinedu",
+        "family_name": "Bello",
+        "birth_date": "1977-04-23",
+        "gender": "Male",
+        "phone_number": "08000000005",
+        "marital_status": "1",
+        "relationship_to_head": "1",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000005"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000001",
+        "household_address": "2 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-LA",
+        "state_name": "Lagos",
+        "lga_id": "NG-LA-02",
+        "lga_name": "Test LGA 2",
+        "ward": "Ward 2",
+        "community": "Sample Community",
+        "latitude": "9.2327",
+        "longitude": "7.6020",
+        "roof_material": "1",
+        "rooms_occupied": "2",
+        "given_name": "Amina",
+        "family_name": "Bello",
+        "birth_date": "1980-12-18",
+        "gender": "Female",
+        "phone_number": "08000000006",
+        "marital_status": "1",
+        "relationship_to_head": "2",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000006"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000001",
+        "household_address": "2 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-LA",
+        "state_name": "Lagos",
+        "lga_id": "NG-LA-02",
+        "lga_name": "Test LGA 2",
+        "ward": "Ward 2",
+        "community": "Sample Community",
+        "latitude": "9.2327",
+        "longitude": "7.6020",
+        "roof_material": "1",
+        "rooms_occupied": "2",
+        "given_name": "Hauwa",
+        "family_name": "Bello",
+        "birth_date": "2009-10-09",
+        "gender": "Female",
+        "phone_number": "08000000007",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000007"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000001",
+        "household_address": "2 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-LA",
+        "state_name": "Lagos",
+        "lga_id": "NG-LA-02",
+        "lga_name": "Test LGA 2",
+        "ward": "Ward 2",
+        "community": "Sample Community",
+        "latitude": "9.2327",
+        "longitude": "7.6020",
+        "roof_material": "1",
+        "rooms_occupied": "2",
+        "given_name": "Sani",
+        "family_name": "Bello",
+        "birth_date": "1995-03-23",
+        "gender": "Male",
+        "phone_number": "08000000008",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000008"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000002",
+        "household_address": "3 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KD",
+        "state_name": "Kaduna",
+        "lga_id": "NG-KD-03",
+        "lga_name": "Test LGA 3",
+        "ward": "Ward 3",
+        "community": "Sample Community",
+        "latitude": "9.4226",
+        "longitude": "7.2779",
+        "roof_material": "1",
+        "rooms_occupied": "3",
+        "given_name": "Tunde",
+        "family_name": "Adeyemi",
+        "birth_date": "1966-06-04",
+        "gender": "Male",
+        "phone_number": "08000000009",
+        "marital_status": "1",
+        "relationship_to_head": "1",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000009"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000002",
+        "household_address": "3 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KD",
+        "state_name": "Kaduna",
+        "lga_id": "NG-KD-03",
+        "lga_name": "Test LGA 3",
+        "ward": "Ward 3",
+        "community": "Sample Community",
+        "latitude": "9.4226",
+        "longitude": "7.2779",
+        "roof_material": "1",
+        "rooms_occupied": "3",
+        "given_name": "Ngozi",
+        "family_name": "Adeyemi",
+        "birth_date": "1962-07-04",
+        "gender": "Female",
+        "phone_number": "08000000010",
+        "marital_status": "1",
+        "relationship_to_head": "2",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000010"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000002",
+        "household_address": "3 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KD",
+        "state_name": "Kaduna",
+        "lga_id": "NG-KD-03",
+        "lga_name": "Test LGA 3",
+        "ward": "Ward 3",
+        "community": "Sample Community",
+        "latitude": "9.4226",
+        "longitude": "7.2779",
+        "roof_material": "1",
+        "rooms_occupied": "3",
+        "given_name": "Aisha",
+        "family_name": "Adeyemi",
+        "birth_date": "2006-10-09",
+        "gender": "Female",
+        "phone_number": "08000000011",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000011"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000003",
+        "household_address": "4 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-OY",
+        "state_name": "Oyo",
+        "lga_id": "NG-OY-04",
+        "lga_name": "Test LGA 4",
+        "ward": "Ward 4",
+        "community": "Sample Community",
+        "latitude": "9.8071",
+        "longitude": "7.7297",
+        "roof_material": "1",
+        "rooms_occupied": "4",
+        "given_name": "Musa",
+        "family_name": "Ibrahim",
+        "birth_date": "1977-02-13",
+        "gender": "Male",
+        "phone_number": "08000000012",
+        "marital_status": "1",
+        "relationship_to_head": "1",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000012"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000003",
+        "household_address": "4 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-OY",
+        "state_name": "Oyo",
+        "lga_id": "NG-OY-04",
+        "lga_name": "Test LGA 4",
+        "ward": "Ward 4",
+        "community": "Sample Community",
+        "latitude": "9.8071",
+        "longitude": "7.7297",
+        "roof_material": "1",
+        "rooms_occupied": "4",
+        "given_name": "Halima",
+        "family_name": "Ibrahim",
+        "birth_date": "1962-09-10",
+        "gender": "Female",
+        "phone_number": "08000000013",
+        "marital_status": "1",
+        "relationship_to_head": "2",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000013"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000003",
+        "household_address": "4 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-OY",
+        "state_name": "Oyo",
+        "lga_id": "NG-OY-04",
+        "lga_name": "Test LGA 4",
+        "ward": "Ward 4",
+        "community": "Sample Community",
+        "latitude": "9.8071",
+        "longitude": "7.7297",
+        "roof_material": "1",
+        "rooms_occupied": "4",
+        "given_name": "Bello",
+        "family_name": "Ibrahim",
+        "birth_date": "2014-06-19",
+        "gender": "Male",
+        "phone_number": "08000000014",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000014"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000004",
+        "household_address": "5 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-EN",
+        "state_name": "Enugu",
+        "lga_id": "NG-EN-05",
+        "lga_name": "Test LGA 5",
+        "ward": "Ward 5",
+        "community": "Sample Community",
+        "latitude": "9.1923",
+        "longitude": "7.0696",
+        "roof_material": "1",
+        "rooms_occupied": "5",
+        "given_name": "Chinedu",
+        "family_name": "Okonkwo",
+        "birth_date": "1981-04-25",
+        "gender": "Male",
+        "phone_number": "08000000015",
+        "marital_status": "1",
+        "relationship_to_head": "1",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000015"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000004",
+        "household_address": "5 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-EN",
+        "state_name": "Enugu",
+        "lga_id": "NG-EN-05",
+        "lga_name": "Test LGA 5",
+        "ward": "Ward 5",
+        "community": "Sample Community",
+        "latitude": "9.1923",
+        "longitude": "7.0696",
+        "roof_material": "1",
+        "rooms_occupied": "5",
+        "given_name": "Amina",
+        "family_name": "Okonkwo",
+        "birth_date": "1969-02-28",
+        "gender": "Female",
+        "phone_number": "08000000016",
+        "marital_status": "1",
+        "relationship_to_head": "2",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000016"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000004",
+        "household_address": "5 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-EN",
+        "state_name": "Enugu",
+        "lga_id": "NG-EN-05",
+        "lga_name": "Test LGA 5",
+        "ward": "Ward 5",
+        "community": "Sample Community",
+        "latitude": "9.1923",
+        "longitude": "7.0696",
+        "roof_material": "1",
+        "rooms_occupied": "5",
+        "given_name": "Hauwa",
+        "family_name": "Okonkwo",
+        "birth_date": "1998-07-09",
+        "gender": "Female",
+        "phone_number": "08000000017",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000017"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000005",
+        "household_address": "6 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KN",
+        "state_name": "Kano",
+        "lga_id": "NG-KN-06",
+        "lga_name": "Test LGA 6",
+        "ward": "Ward 6",
+        "community": "Sample Community",
+        "latitude": "9.4534",
+        "longitude": "7.8341",
+        "roof_material": "1",
+        "rooms_occupied": "1",
+        "given_name": "Sani",
+        "family_name": "Abubakar",
+        "birth_date": "1965-06-12",
+        "gender": "Male",
+        "phone_number": "08000000018",
+        "marital_status": "1",
+        "relationship_to_head": "1",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000018"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000005",
+        "household_address": "6 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KN",
+        "state_name": "Kano",
+        "lga_id": "NG-KN-06",
+        "lga_name": "Test LGA 6",
+        "ward": "Ward 6",
+        "community": "Sample Community",
+        "latitude": "9.4534",
+        "longitude": "7.8341",
+        "roof_material": "1",
+        "rooms_occupied": "1",
+        "given_name": "Chiamaka",
+        "family_name": "Abubakar",
+        "birth_date": "1966-11-09",
+        "gender": "Female",
+        "phone_number": "08000000019",
+        "marital_status": "1",
+        "relationship_to_head": "2",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000019"
+      },
+      {
+        "nsr_household_serial": "SYN-HH-9000005",
+        "household_address": "6 Market Road",
+        "consent_to_share_data": "1",
+        "state_id": "NG-KN",
+        "state_name": "Kano",
+        "lga_id": "NG-KN-06",
+        "lga_name": "Test LGA 6",
+        "ward": "Ward 6",
+        "community": "Sample Community",
+        "latitude": "9.4534",
+        "longitude": "7.8341",
+        "roof_material": "1",
+        "rooms_occupied": "1",
+        "given_name": "Yusuf",
+        "family_name": "Abubakar",
+        "birth_date": "2016-11-03",
+        "gender": "Male",
+        "phone_number": "08000000020",
+        "relationship_to_head": "3",
+        "has_valid_nin": "1",
+        "nin_type": "1",
+        "nin": "90000000020"
+      }
+    ],
+    "schema_mismatch": {
+      "drop": [
+        "nin"
+      ],
+      "rename": {
+        "given_name": "first_name"
+      }
+    },
+    "duplicate_row": 2
+  },
+  "masking": {
+    "_note": "How the approver sample shows people. last4: only the last 4 characters show. Other pii fields show their first character (dates their year); sensitive_personal fields are hidden.",
+    "last4": [
+      "nin",
+      "nin_tracking_number",
+      "phone_number",
+      "account_number",
+      "bvn"
+    ],
+    "min_hidden": 3
+  }
+}
