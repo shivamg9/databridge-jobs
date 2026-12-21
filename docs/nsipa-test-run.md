@@ -2,8 +2,9 @@
 
 The first real send from DataBridge: the 1,000-record test file, to the NSIPA Registry TEST environment.
 
-**Status: prepared, not run.** The TEST environment is down until Monday. Nothing has been sent to it: no record, no
-request to the ingestion endpoint, no preflight. Everything below "Monday's run" is still to do.
+**Status: run on 2026-12-21. Every message was ACCEPTED on its first try:** 3 batches, 7 messages, 254 households,
+1,046 people, 0 refused, 0 pending, 0 resends. The 1,000-record batch was approved by mistake before step 2 (see
+section 6). The results are in section 6.
 
 | | |
 | --- | --- |
@@ -104,18 +105,22 @@ message ID and timestamp will differ on Monday).
 
 | File | Households | Rows | |
 | --- | --- | --- | --- |
-| `tests/data/nsipa/nsipa_test_1_household.xlsx` | 1 (HH-633288) | 3 | the first household of the 1,000-record file |
-| `tests/data/nsipa/nsipa_test_10_households.xlsx` | 10 | 41 | the first 10 households |
+| `tests/data/nsipa/nsipa_test_1_household.xlsx` | 1 (HH-753461) | 4 | fresh synthetic household |
+| `tests/data/nsipa/nsipa_test_10_households.xlsx` | 10 | 42 | fresh synthetic households |
 | batch `e02d668c-…` (already ingested) | 243 | 1,000 | `upload_dataset_1000_records.xlsx` |
 
-Both small files are the source workbook with the other households' rows removed: same sheets, same 133 columns,
-rows identical to the source (checked with the pipeline's own reader).
+**No household is sent twice.** The two small files hold new synthetic households that are in neither the
+1,000-record file nor any earlier test file. `tests/tools/make_nsipa_test_files.py` makes them, following the
+generator's rules: labels not codes, `HH-######` serials (`HH-7#####` here), and a unique NIN, phone, account and BVN
+for each person. It uses households of the 1,000-record file as templates and replaces every identifier, name,
+contact, address and GPS point. Birth dates shift but ages stay the same. The seed is fixed (20261221).
+`--check FILES` refuses any identifier found in the files given. It was checked against the 1,000-record file and the
+31 generated test files: no clash, and the two new files share nothing. A search of every landed row in the stack
+(3,077,145 rows, 57 batches) found none of the 114 new values. A known value was found 3 times, as a control.
 
-**The same households are sent more than once.** HH-633288 goes in all three steps, the other 9 of the first 10
-in steps 2 and 3. DataBridge checks duplicates within one file only, and with the idempotency header off the
-registry has nothing to recognise a repeat by: each batch gives its messages new IDs. Expect HH-633288 to reach
-the registry three times. If the registry refuses repeats, step 3 shows 10 refused households: that is this, not a
-fault. To avoid it, skip step 2, or ask the registry team how repeats are treated.
+Both files have been dry-run offline with `tools/nsipa_dry_run_file.py` (the pipeline's checks, transform and
+pack, with no upload and no HTTP). Each is 1 message with 0 held, 0 failed and 0 blocked. Each body is
+byte-identical to cct-databridge's golden builder (1 of 1 each).
 
 ## 4. Monday's run
 
@@ -126,11 +131,17 @@ Commands run from `databridge-jobs` (Git Bash: `export MSYS_NO_PATHCONV=1` first
 ### Step 0: before anything
 
 1. Stack healthy: `docker compose ps` in databridge-jobs and databridge-be.
-2. The leftover stub-test batches must not reach the registry. On Friday: 2 APPROVED (never loaded), 22 Pending
-   approval, 3 Partially loaded with 14 Confirmation pending deliveries, 1 Received, 1 Landed. Decide what to do
-   with them before unpausing anything (rejecting or stopping a batch is recorded in the audit log and cannot be
-   undone). While they exist: do **not** unpause `cct_trigger_reconciler` (it would load the 2 APPROVED batches),
-   approve no batch but the three below, and press no "Send again" on an old delivery.
+2. The leftover stub-test batches must not reach the registry. They were cleaned up on 2026-12-21. Each action is
+   in the audit log and cannot be undone:
+   - 22 Pending approval: rejected as admin in Approvals ("Return for correction", Wrong file, reason "stub test
+     data, not for the registry").
+   - 2 APPROVED, never loaded: in databridge-be, run
+     `docker compose exec -T backend python manage.py stop_batch <id> --by admin@databridge.local --reason "..."`.
+     It accepts APPROVED batches with no deliveries only, and the `--by` user must be a Platform Admin.
+   - 14 Confirmation pending deliveries: in databridge-be, run
+     `docker compose exec -T backend python manage.py close_delivery_not_sent <ids...> --by admin@databridge.local --note "..."`.
+     Each becomes DELIVERY_FAILED with reconciliation outcome `CLOSED_NOT_SENT`, and its households are marked NOT_SENT.
+     Use it only when the message is known never to have reached the registry. A closed delivery is never retried.
 3. DAGs: `cct_load` paused, `cct_retry`, `cct_send_retry`, `cct_trigger_reconciler` paused.
 4. Pool: `scheduler airflow pools get nsipa_registry` shows 2.
 
@@ -150,22 +161,23 @@ Then unpause `cct_load` only: `scheduler airflow dags unpause cct_load`.
 ### Step 2: 1 household
 
 1. Operator uploads `tests/data/nsipa/nsipa_test_1_household.xlsx` (source NASSCO). Wait for Pending approval:
-   1 household, 3 valid members, 0 held.
+   1 household, 4 valid members, 0 held.
 2. The second person approves. The backend starts `cct_load`: 1 message, format `single`.
 3. Check:
    - **HTTP status**: Send History, the delivery's attempts (`attempts[].http_status`), expected 200.
    - **Ack**: the delivery's `ack`: `ack_status` ACK, `status` succ, a `correlation_id`. Delivery ACCEPTED.
-   - **Response body**: DataBridge stores the acknowledgement fields, not the raw body (see "Open points").
+   - **Response body**: the redacted excerpt stored with each attempt (`attempts[].response_excerpt`). On the batch
+     page it is under the "Details" button of a message. See "Response excerpt" below.
    - **Send History**: one row, ACCEPTED. Screenshot.
-   - **Reconcile report** (batch page): received 1, loaded 1 household / 3 members, refused 0, pending 0; batch
+   - **Reconcile report** (batch page): received 1, loaded 1 household / 4 members, refused 0, pending 0; batch
      RECONCILED. Screenshot.
-   - Ideally the registry team confirms HH-633288 arrived in the Household intake form.
+   - Ideally the registry team confirms HH-753461 arrived in the Household intake form.
 4. **Stop** if the delivery is not ACCEPTED.
 
 ### Step 3: 10 households
 
 Upload `tests/data/nsipa/nsipa_test_10_households.xlsx`, approve, and check the same things: 1 message (`records`,
-10 households, 41 members), HTTP 200, ACK, received 10, loaded 10 / 41, refused 0, pending 0. **Stop** if anything is
+10 households, 42 members), HTTP 200, ACK, received 10, loaded 10 / 42, refused 0, pending 0. **Stop** if anything is
 not ACCEPTED.
 
 ### Step 4: 1,000 records (243 households)
@@ -178,8 +190,7 @@ Watch Send History as they finish.
   report lists them with counts) and bring them to the owner before anything else.
 - Increase the pool only if every message so far was ACCEPTED with normal response times, and only between
   batches. This batch has 5 messages, so 2 is enough for it.
-- Expected end: RECONCILED, received 243, loaded 243 households / 1,000 members, refused 0, pending 0 (refusals of
-  repeats from steps 2 and 3 aside: see section 3).
+- Expected end: RECONCILED, received 243, loaded 243 households / 1,000 members, refused 0, pending 0.
 
 ### Confirmation pending
 
@@ -187,6 +198,28 @@ A delivery whose outcome is unknown (a timeout after sending, a 5xx, a cut-off a
 CONFIRMATION_PENDING. **It is never sent again without the owner's say-so.** Not by DataBridge (no automatic
 resend of a pending delivery), and not by anyone running this test: ask the registry team whether the households
 arrived, then "Mark as received" if they did, or ask the owner before "Send again".
+
+### Response excerpt
+
+Each send attempt stores a redacted excerpt of the registry's answer (`connectors/nsipa_registry/excerpt.py`):
+
+- **Size:** at most `response_excerpt_bytes` of UTF-8 (`NSIPA_REGISTRY_RESPONSE_EXCERPT_BYTES`, default 2048), cut
+  on a character boundary and marked `…[cut]`.
+- **JSON answers:** keep the values of the acknowledgement keys only. Every other value becomes `[redacted]`; the
+  keys stay, so the shape is visible.
+- **Other answers** (an HTML error page, for example) are kept as text with whitespace collapsed.
+- **In everything kept:**
+  - the signature is removed;
+  - runs of 6 or more digits and email addresses are masked, except in `correlation_id` and `timestamp`, which are
+    the registry's own references.
+
+The backend also caps what it stores (`RESPONSE_EXCERPT_MAX_CHARS`, default 4096).
+
+### Approving
+
+"Approve batch" opens a confirmation that names the file and gives the records and households to send, plus any
+held households. Only "Approve and send" approves, and the send starts at once. This was added after the
+1,000-record batch was approved by mistake in place of the 1-household file (section 6).
 
 ### Afterwards
 
@@ -197,18 +230,128 @@ Then pause `cct_load` again until the next planned send.
 
 ## 5. Open points for the owner
 
-1. The leftover stub-test batches (step 0): reject or stop them, or leave them with the DAGs as described.
-2. The raw response body is not stored, only the acknowledgement fields (action, status, reason code and message
-   with long digit runs redacted, ack_status, correlation_id, error, response message ID). A non-JSON answer
-   (an HTML error page) keeps only its HTTP status. If the smoke test should show the body, a redacted excerpt of it
-   can be stored with each attempt before Monday.
-3. Repeats of the first 10 households across the three steps (section 3).
+All three points from before the run were settled on 2026-12-21:
+
+1. The stub-test batches were cleaned up (step 0).
+2. A redacted excerpt of each answer is stored with each attempt ("Response excerpt").
+3. Fresh households were used in the small files, so no household was sent twice (section 3).
+
+Still open:
+
+- **An ACK confirms receipt, not that records were created.** Every acknowledgement had `ack_status: ACK` with
+  `status` and `response_message_id` empty. DataBridge counts an ACK as "loaded". Ask the registry team to confirm
+  that the 254 households (section 6) are in the Household intake form, and whether the registry reports
+  processing results later (a callback or a status query).
+
+## 6. Results (2026-12-21)
+
+Registry answers are shown redacted, as DataBridge stores them. Times are UTC.
+
+### Step 0: cleanup and checks
+
+| Before | After |
+| --- | --- |
+| 23 Pending approval (22 stub tests + `e02d668c`) | 22 REJECTED, 1 Pending approval (`e02d668c`) |
+| 2 APPROVED, never loaded | STOPPED (audit `BATCH_STOPPED`) |
+| 14 CONFIRMATION_PENDING deliveries (3 stub batches) | DELIVERY_FAILED, `CLOSED_NOT_SENT`, with an audit note each |
+
+There were 0 automatic-retry candidates afterwards. Backend, console and Airflow were healthy with no DAG import
+errors. `cct_load`, `cct_retry`, `cct_send_retry` and `cct_trigger_reconciler` were paused, and the pool
+`nsipa_registry` was 2.
+
+### Step 1: preflight
+
+| Check | Result |
+| --- | --- |
+| DNS | `staff-nsr.openg2p.dpiforall.com` → 13.233.236.183 |
+| TCP 443 | connected, 81 ms |
+| TLS | TLSv1.3, certificate `*.openg2p.dpiforall.com`, Let's Encrypt YE1, host name matches, expires 2027-01-21 (30 days) |
+| `GET /` | HTTP 307, 122 ms, `nginx/1.24.0` |
+
+All passed, and then `cct_load` alone was unpaused.
+
+### Out of order: the 1,000-record batch was approved first
+
+Batch `e02d668c-918b-4ef1-ba1b-ad2115091bf8` was approved by mistake at 06:36:24, through the console as
+admin@databridge.local, before the 1-household file had been uploaded (06:41:14). At that moment it was the only
+batch in Approvals. `cct_load` was already unpaused, so it was sent at once. The run was accepted as the step 4
+result.
+
+All 5 messages were ACCEPTED on their first try, with no resends. Maker-checker held throughout: the uploader was
+operator@databridge.local and the approver was admin@databridge.local. To stop it happening again, approving now
+asks for a confirmation that names the file and its counts (section 4, "Approving").
+
+### Step 2: 1 household (batch `48d9a91b-f7a7-4094-9419-f17252604fa3`)
+
+| | |
+| --- | --- |
+| File | `nsipa_test_1_household.xlsx`: 4 rows, 1 household (HH-753461), 4 valid, 0 held |
+| Message | 1, format `single`, 6,346 bytes, `CCTDB-1797835309929-e2048c004b28` |
+| HTTP | 200, 628 ms, try 1 |
+| Ack | `ack_status` ACK, `correlation_id` `530cb3eefb2b4301af84474b78f86f06`, error code and message empty |
+| Delivery | ACCEPTED |
+| Reconcile | received 4, loaded 4, refused 0, pending 0, not sent 0, balanced. Batch RECONCILED |
+| Timings | uploaded 06:41:14, approved 06:41:46, loading 06:41:50, RECONCILED 06:41:55 (9 s after approval) |
+
+Response excerpt:
+
+    {"message":{"ack_status":"ACK","timestamp":"2026-12-21T06:41:51.[redacted]","error":{"code":"","message":""},"correlation_id":"530cb3eefb2b4301af84474b78f86f06"}}
+
+The `[redacted]` in the timestamp comes from the digit masking used before `correlation_id` and `timestamp` were
+exempted. That change was made before step 3, as the step 3 excerpt shows.
+
+### Step 3: 10 households (batch `fef4c714-0de5-4085-9e1d-ebe3eb70dfaf`)
+
+| | |
+| --- | --- |
+| File | `nsipa_test_10_households.xlsx`: 42 rows, 10 households, 42 valid, 0 held |
+| Message | 1, format `records`, 59,386 bytes, `CCTDB-1797842830774-bcca4d99642b` |
+| HTTP | 200, 1,422 ms, try 1 |
+| Ack | `ack_status` ACK, `correlation_id` `6078a1b711ee4e4ea02fd6ed9fef8ad4`, error code and message empty |
+| Delivery | ACCEPTED, 0 manual and 0 automatic resends |
+| Reconcile | received 42, loaded 42, refused 0, pending 0, not sent 0, balanced. Batch RECONCILED |
+| Timings | uploaded 08:46:34, approved 08:47:07, loading 08:47:11, RECONCILED 08:47:17 (10 s after approval) |
+
+Response excerpt:
+
+    {"message":{"ack_status":"ACK","timestamp":"2026-12-21T08:47:15.951403","error":{"code":"","message":""},"correlation_id":"6078a1b711ee4e4ea02fd6ed9fef8ad4"}}
+
+### Step 4: 1,000 records (batch `e02d668c-918b-4ef1-ba1b-ad2115091bf8`)
+
+5 messages were sent with the pool at 2. Every message's size is exactly the size the dry run predicted (section 2).
+
+| Message | Households | Members | Bytes | HTTP | Duration | Finished | Ack correlation ID | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 50 | 216 | 307,299 | 200 | 5,867 ms | 06:36:37 | `f1f97189b16c43c8a6ed7ec4acacc5eb` | ACCEPTED, try 1 |
+| 2 | 50 | 200 | 291,347 | 200 | 5,949 ms | 06:36:38 | `67f064672f4345ac9cae17f797e87fe0` | ACCEPTED, try 1 |
+| 3 | 50 | 191 | 282,110 | 200 | 5,151 ms | 06:36:44 | `9e425665f4c6406e8562825d21d27b26` | ACCEPTED, try 1 |
+| 4 | 50 | 207 | 294,632 | 200 | 6,480 ms | 06:36:46 | `c7e0d4da858a468fb3d29cc04b65f0d4` | ACCEPTED, try 1 |
+| 5 | 43 | 186 | 258,733 | 200 | 4,603 ms | 06:36:51 | `97e4f5a8112e4f02a31e47a4dfd2a8bd` | ACCEPTED, try 1 |
+
+- **Reconcile:** received 1,000, loaded 1,000, refused 0, pending 0, not sent 0, balanced. Batch RECONCILED.
+- **Timings:** approved 06:36:24, load run started 06:36:25, 5 messages packed by 06:36:29 (LOADING), RECONCILED
+  06:36:51. That is 27 s from approval, of which about 22 s was sending.
+- **Answers:** every answer had the step 2 shape: `ack_status` ACK, an empty error and a correlation ID.
+
+### Totals
+
+| Batches | Messages | Households | People | Refused | Pending | Resends |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3 | 7 | 254 | 1,046 | 0 | 0 | 0 |
+
+**No household reached the registry twice.** Across the 3 batches, the 254 ACCEPTED delivery households have 254
+distinct serials and 254 distinct content hashes. There are 0 CONFIRMATION_PENDING deliveries.
+
+DAGs after the run: `cct_load` unpaused, and `cct_retry`, `cct_send_retry` and `cct_trigger_reconciler` still
+paused. These stay paused until the owner says otherwise.
 
 ## Appendix: the 1-household message (signature masked)
 
 `POST https://staff-nsr.openg2p.dpiforall.com/partner/ingest_data?data_model=CCT_DATABRIDGE_INTAKE&register_id=a0000000-0000-4000-8000-000000000002&intake_form_id=c1000000-0000-4000-8000-000000000002`
 with `Content-Type: application/json`, 4,687 bytes (compact JSON, as sent; shown indented here). Built from the
 staged records of batch `e02d668c-…` with the dry run's settings; byte-identical to HH-633288's entry in message 2.
+This is the dry run's example from before the files were replaced. The household actually sent in step 2 was the
+fresh HH-753461 (6,346 bytes).
 
 ```json
 {

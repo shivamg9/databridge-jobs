@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from urllib.parse import urlencode, urlsplit
 
 from .client import Result, Sender, classify  # noqa: F401
+from .excerpt import response_excerpt
 from .mapper import Household, Schema, build_household
 from .payload import ENVELOPE_BYTES, build_envelope, message_bytes, message_id, pack
 from .jsvalues import compact
@@ -57,6 +58,7 @@ class Settings:
     retry_max_seconds: float
     send_idempotency_header: bool
     send_client_headers: bool
+    response_excerpt_bytes: int
     pool_slots: int
     connection_id: str
 
@@ -97,6 +99,7 @@ class Settings:
             retry_max_seconds=float(cfg.get("retry_max_seconds", 60)),
             send_idempotency_header=bool(cfg.get("send_idempotency_header", True)),
             send_client_headers=bool(cfg.get("send_client_headers", True)),
+            response_excerpt_bytes=max(256, int(cfg.get("response_excerpt_bytes", 2048))),
             pool_slots=max(1, int(cfg.get("pool_slots", 4))),
             connection_id=str((cfg.get("auth") or {}).get("connection_id") or TYPE),
         )
@@ -172,4 +175,8 @@ class Connector:
                       client_headers=s.send_client_headers)
 
     def send(self, sender: Sender, body: bytes, idempotency_key: str) -> Result:
-        return sender.send(self.settings.url, body, self.headers(idempotency_key))
+        res = sender.send(self.settings.url, body, self.headers(idempotency_key))
+        # What came back, redacted (no signature, no personal fields), for the attempt record; the raw body goes no further.
+        res.response_excerpt = response_excerpt(res.raw, self._signature, self.settings.response_excerpt_bytes)
+        res.raw = None
+        return res

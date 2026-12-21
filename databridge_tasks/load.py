@@ -315,7 +315,7 @@ def send_delivery(ctx: LoadContext, batch_id: str, delivery_id: str, sender, bat
             return ctx.backend.get_delivery(delivery_id)["status"]
         res = connector.send(sender, body, delivery["idempotency_key"])
         fields = {"http_status": res.http_status, "duration_ms": res.duration_ms, "error_code": res.error_code or "",
-                  "reason": res.reason, "ack": res.ack}
+                  "reason": res.reason, "ack": res.ack, "response_excerpt": getattr(res, "response_excerpt", None)}
         if res.outcome == "RETRY":
             used = started["attempt_count"] - started.get("retry_budget_from", 0)
             if used > s.max_retries:

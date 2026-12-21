@@ -41,6 +41,8 @@ class Result:
     duration_ms: int = 0
     error_code: str | None = None
     extra: dict = field(default_factory=dict)
+    raw: bytes | None = field(default=None, repr=False)  # the answer's body (up to MAX_RESPONSE); never stored or logged
+    response_excerpt: str | None = None  # redacted by the connector (excerpt.py); stored with the attempt
 
 
 def classify(status: int, body) -> tuple[str, str, dict | None]:
@@ -180,4 +182,4 @@ class Sender:
         except ValueError:
             parsed = None
         outcome, reason, ack = classify(response.status_code, parsed)
-        return done(outcome, reason, http_status=response.status_code, ack=ack)
+        return done(outcome, reason, http_status=response.status_code, ack=ack, raw=raw[:MAX_RESPONSE])
