@@ -2,6 +2,9 @@
 
     python -m tests.tools.make_nsipa_test_files                 # writes tests/data/nsipa/
     python -m tests.tools.make_nsipa_test_files --check FILE... # also checks no identifier appears in those files
+    python -m tests.tools.make_nsipa_test_files --seed N --out DIR --check FILE...
+                                                                # a new pair (e.g. for a new environment's smoke
+                                                                # test) without touching the committed files
 
 Each household takes the structure of a household in the 1,000-record file (who lives there, the code-list labels,
 Yes / No answers, assets, dwelling, education, health) and gets new identifiers everywhere a person or a household
@@ -177,7 +180,7 @@ def _household(members, ix, fresh: Fresh, given, family, streets, heads_named, t
     return out
 
 
-def write(name: str, households: int, rows: list[list]) -> Path:
+def write(name: str, households: int, rows: list[list], out: Path = OUT) -> Path:
     wb = openpyxl.load_workbook(SOURCE)
     ws = wb["Upload"]
     ws.delete_rows(2, ws.max_row)
@@ -191,8 +194,8 @@ def write(name: str, households: int, rows: list[list]) -> Path:
             elif isinstance(cell.value, str) and re.match(r"^\d+ member rows in \d+ households", cell.value):
                 cell.value = (f"{len(rows)} member rows in {households} households (serials HH-7#####), made by "
                               "tests/tools/make_nsipa_test_files.py. One row per household member.")
-    OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / name
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / name
     wb.save(path)
     return path
 
@@ -226,6 +229,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--seed", type=int, default=20261221)
     p.add_argument("--check", nargs="*", default=[], type=Path, help="files whose identifiers must not be reused")
+    p.add_argument("--out", type=Path, default=OUT, help=f"output folder (default {OUT})")
     a = p.parse_args(argv)
     avoid: dict[str, set] = {k: set() for k in IDS}
     for f in a.check:
@@ -233,10 +237,10 @@ def main(argv=None) -> int:
             avoid[k] |= v
     made = generate(a.seed, avoid, dt.date.today())
     for name, n, rows in made:
-        path = write(name, n, rows)
+        path = write(name, n, rows, a.out)
         print(f"{path}: {n} households, {len(rows)} rows")
     # The two files share nothing either.
-    a1, a10 = (identifiers_in(OUT / name) for name, _ in FILES)
+    a1, a10 = (identifiers_in(a.out / name) for name, _ in FILES)
     assert not any(a1[k] & a10[k] for k in IDS), "the two files share an identifier"
     return 0
 

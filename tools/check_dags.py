@@ -1,14 +1,13 @@
 """DAG import check: every DAG file in dags/ loads without an error, and the CCT DataBridge DAGs are all there.
 
-Runs inside the Airflow image with the code mounted as docker-compose.yaml mounts it (CI does this):
+Runs inside the Airflow image, where the DAGs and code are baked in; only tools/ is mounted (CI does this):
 
-    docker run --rm -e PYTHONPATH=/opt/airflow/databridge -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
+    docker run --rm -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
       -e AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////tmp/airflow.db \
-      -v "$PWD/dags:/opt/airflow/dags" -v "$PWD/databridge_tasks:/opt/airflow/databridge/databridge_tasks" \
-      -v "$PWD/connectors:/opt/airflow/databridge/connectors" -v "$PWD/tools:/opt/airflow/databridge/tools" \
+      -v "$PWD/tools:/opt/airflow/databridge/tools" \
       databridge-airflow:ci bash -c "airflow db migrate >/dev/null && python /opt/airflow/databridge/tools/check_dags.py"
 
-Exit code 0 when every file imports and every expected DAG is found; 1 otherwise.
+Exit code 0 when every file imports, every expected DAG is found and the send DAGs start paused; 1 otherwise.
 """
 
 from __future__ import annotations
@@ -16,6 +15,8 @@ from __future__ import annotations
 import sys
 
 EXPECTED = {"cct_ingest", "cct_load", "cct_retry", "cct_retention", "cct_send_retry", "cct_trigger_reconciler"}
+# The DAGs that send to a destination start paused in a new installation; the others start unpaused.
+PAUSED_AT_CREATION = {"cct_load", "cct_retry", "cct_send_retry", "cct_trigger_reconciler"}
 
 
 DAGS = "/opt/airflow/dags"
@@ -36,7 +37,10 @@ def main() -> int:
     print(f"DAGs loaded: {', '.join(sorted(found))}")
     if missing:
         print(f"MISSING: {', '.join(missing)}")
-    ok = not bag.import_errors and not missing
+    wrong = sorted(d for d in EXPECTED & found if bool(bag.dags[d].is_paused_upon_creation) != (d in PAUSED_AT_CREATION))
+    if wrong:
+        print(f"WRONG is_paused_upon_creation: {', '.join(wrong)}")
+    ok = not bag.import_errors and not missing and not wrong
     print("DAG import check:", "passed" if ok else "FAILED")
     return 0 if ok else 1
 

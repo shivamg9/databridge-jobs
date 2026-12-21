@@ -39,7 +39,7 @@ def _delivery_id() -> str:
     description="Send one delivery again, or record one as received, after a person's decision (started by databridge-be).",
     schedule=None,
     catchup=False,
-    is_paused_upon_creation=False,
+    is_paused_upon_creation=True,  # a send DAG: a new installation sends nothing until a person unpauses it
     max_active_runs=load_setting("databridge_retry_max_active_runs"),
     default_args=build_default_args(),
     on_failure_callback=on_failure,

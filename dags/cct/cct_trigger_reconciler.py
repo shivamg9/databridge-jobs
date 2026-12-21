@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
     start_date=pendulum.datetime(2026, 1, 1, tz="UTC"),
     catchup=False,
     max_active_runs=1,
-    is_paused_upon_creation=False,
+    is_paused_upon_creation=True,  # a send DAG: a new installation sends nothing until a person unpauses it
     default_args=build_default_args(retries=0),  # the next scheduled run is the retry
     tags=["databridge", "cct", "load"],
 )

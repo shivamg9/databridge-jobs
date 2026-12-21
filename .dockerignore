@@ -1,0 +1,20 @@
+# Only what the image needs: requirements, DAGs, plugins, the task library, connectors, docker/ and the stub.
+.git
+.github
+.venv
+.env
+.env.*
+!.env.example
+**/__pycache__
+.pytest_cache
+.ruff_cache
+logs
+config
+data
+tmp
+docs
+tests
+tools/*
+!tools/nsipa_stub
+tools/nsipa_stub/records
+*.log
